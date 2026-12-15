@@ -506,7 +506,7 @@ textarea.d-edit:focus{outline:none;border-color:var(--green2);box-shadow:0 0 0 3
     <div class="recipe-op">+</div>
     <div class="slot old" style="--d:140ms">
       <div class="slot-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8"/><path d="M10 12h4"/></svg></div>
-      <div><div class="slot-name">pt_BR</div><div class="slot-sub">v2.2.1.14 · исходный</div><div class="slot-file">pt_br-old.lang</div></div>
+      <div><div class="slot-name">pt_BR</div><div class="slot-sub">v2.2.1.14 · исходный</div><div class="slot-file">pt_br.lang</div></div>
       <div class="slot-count"><span id="cntOld">0</span><small>строк</small></div>
     </div>
     <div class="recipe-op">→</div>
@@ -572,7 +572,7 @@ textarea.d-edit:focus{outline:none;border-color:var(--green2);box-shadow:0 0 0 3
 
 <div class="dirt-strip"></div>
 <footer>
-  <div class="files">Внутри бандла: <code>en_us.lang</code> + <code>pt_br-old.lang</code> — все данные берутся из них. <span id="saveState"></span></div>
+  <div class="files">Внутри бандла: <code>en_us.lang</code> + <code>pt_br.lang</code> — все данные берутся из них. <span id="saveState"></span></div>
   <div class="hints">
     <span><kbd>/</kbd> поиск</span><span><kbd>K</kbd> ключи</span><span><kbd>N</kbd> новый ключ</span>
     <span><kbd>Ctrl+Z</kbd> отмена</span><span><kbd>Ctrl+S</kbd> экспорт</span>
@@ -800,7 +800,7 @@ splash.obfuscated=§k???§r §dSecrets...§r §k???
 store.promo.banner=§6§lWinter Sale!§r\n§eUp to 75% off§r selected packs\n§cEnds soon§r
 </script>
 
-<!-- ================= ВСТРОЕННЫЙ ФАЙЛ 2: pt_br-old.lang ================= -->
+<!-- ================= ВСТРОЕННЫЙ ФАЙЛ 2: pt_br.lang ================= -->
 <script type="text/plain" id="lang-old">
 # pt_BR — старый перевод, v2.2.1.14
 menu.play=Jogar
@@ -977,7 +977,7 @@ enEntries.forEach(e=>{const old=oldMap.has(e.key)?oldMap.get(e.key):null;
  rows.set(e.key,{key:e.key,section:e.section,en:e.value,old,pr:old,custom:false,legacy:false});
  initialPr.set(e.key,old);order.push(e.key);});
 oldEntries.forEach(e=>{if(enKeys.has(e.key))return;
- rows.set(e.key,{key:e.key,section:'Legacy · только в pt_BR-old',en:null,old:e.value,pr:e.value,custom:false,legacy:true});
+ rows.set(e.key,{key:e.key,section:'Legacy · только в pt_br',en:null,old:e.value,pr:e.value,custom:false,legacy:true});
  initialPr.set(e.key,e.value);order.push(e.key);});
 const SEED_ORDER=order.slice();
 
@@ -1368,7 +1368,7 @@ function resetAll(){const snapPr=new Map();rows.forEach(r=>snapPr.set(r.key,r.pr
   undo(){snapCustom.forEach(c=>{rows.set(c.key,c);initialPr.set(c.key,null);});
    snapPr.forEach((v,k)=>{const r=rows.get(k);if(r)r.pr=v;});order=snapOrder.slice();renderAll();}};
  doOp(op);Audio2.play('break');
- toast('Рабочая копия сброшена к исходной',{type:'warn',sub:'pr_BR снова равен pt_BR-old',action:'Отменить',onAction:()=>revertOp(op)});}
+ toast('Рабочая копия сброшена к исходной',{type:'warn',sub:'pr_BR снова равен pt_br',action:'Отменить',onAction:()=>revertOp(op)});}
 
 /* ================= DRAG & DROP ================= */
 let dragKey=null;
@@ -1535,7 +1535,7 @@ $('#views').addEventListener('click',e=>{
  renderChips();renderTable();renderViews();Audio2.play('tick');});
 
 /* reset all */
-$('#btnResetAll').addEventListener('click',()=>confirmBox('Сбросить рабочую копию?','Все правки pr_BR вернутся к состоянию pt_br-old (v2.2.1.14), свои ключи будут удалены. Действие можно отменить через Ctrl+Z.',resetAll));
+$('#btnResetAll').addEventListener('click',()=>confirmBox('Сбросить рабочую копию?','Все правки pr_BR вернутся к состоянию pt_br (v2.2.1.14), свои ключи будут удалены. Действие можно отменить через Ctrl+Z.',resetAll));
 
 /* ================= КЛАВИАТУРА ================= */
 document.addEventListener('keydown',e=>{
