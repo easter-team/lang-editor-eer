@@ -1,1 +1,525 @@
+pack.description=v2.2_1.14 §7|§r By Milka901\n§7This texture pack adds a guide to the pause menu. Use it to explore all the Easter eggs in §eActions&Stuff§7.
+pack.subpacks_name1=Old menu button
+pack.subpacks_name2=New menu button [Default]
+pack.subpacks_desc1=Old menu button.§7 Replaces the How to Play button with the guide. May take longer to load, cause crashes, and conflict with other packs (such as Deesse UI).
+pack.subpacks_desc2=New menu button.§7 Adds a button in the top-left corner. Tab textures load gradually for better performance.
+eer:lastupd_header=§7Latest Actions&Stuff update:
 
+
+eer:info=Useful resources
+eer:screen.selector.info=Information
+    eer:pack.name=Easter Eggs Rename §eA&S§r
+    eer:pack.create=10.01.2026
+    eer:pack.update=**.12.2026
+    eer:pack.version=v2.2_1.14
+    eer:hover.create=Creation date §7[DD/MM/YYYY]
+    eer:hover.update=Last updated §7[DD/MM/YYYY]
+    eer:hover.version=Texture pack version: \n§o2.2 - §7Easter Eggs Rename A&S version§r \n§o1.14 - §7Actions & Stuff version
+    eer:description= This texture pack adds a guide to the pause menu. Use it to explore all the Easter eggs in §eActions&Stuff§r.
+    eer:warn= §cThis texture pack does not add animations or name-based Easter eggs§r.
+
+    eer:1.year.button_hover.text=Click me!
+    eer:1.year_header=One year with us!
+    eer:1.year_text1=The §eEaster Eggs Rename A&S§r texture pack turns one on January 10, and §eActions & Stuff§r itself turns two on December 24!
+    eer:1.year_text2=Thank you for using this texture pack and helping spread the word. I really hope it keeps getting better!
+    eer:1.year_text3=In this update, I improved the interface and added a few cool features §7(see the changelog for details)§r.
+    eer:1.year_text4=I also added a secret button that opens the very first beta version of this texture pack:
+    eer:1.year_text5=First, open a tab that supports copying names (such as Standard nametags). Once you enable this feature, the Extras category becomes clickable. Clicking it reveals a secret button for the Easter Eggs Rename beta!
+    eer:1.year_text6=Thank you again for sticking with us!
+
+
+eer:pack.autor_header=Credits
+    eer:pack.autor.creator=§7Creator
+    eer:pack.autor.oreville=§7Providing early access to A&S updates
+    eer:pack.autor.tester=§7Tester
+    eer:pack.autor.translater=§7Chinese translator
+    eer:pack.autor.translater_pt-BR=§7Brazilian Portuguese translators
+    warn.text.china=§7MiMi_HK98 \n§cThe translator is not responding.
+    
+eer:language_header=Supported languages
+eer:pack.gratitude_haedar=Acknowledgments
+    eer:pack.gratitude_text1=Thank you to §lItzRiyo157§r for permission to use the text-copying feature from §lDéesse UI Pack:
+    eer:pack.gratitude_text2=I would also like to thank §lNikita218000§r for testing this texture pack from the very first EER beta §7(1.0_1.9-Beta – 2.0_1.12-Beta)§r. Testing came to an end due to a lack of time, but the contribution to the project is invaluable. Thanks again!
+
+
+eer:link.discord_text1=The latest news about the texture pack and updates - in English only.
+eer:link.telegram_text1=The latest news about the texture pack and updates - in Russian only.
+eer:link.curseforge_text1=This texture pack's page on §6CurseForge§r. You can download updates here.
+eer:link.mcpedl_text1=This texture pack's page on §aMCPEDL§r. You can download updates here.
+§6 End
+
+
+eer:screen.selector.tips=Tips
+eer:tips_header=Tips
+eer:tips_text1=§7Useful tips to get the most out of the interface
+
+eer:title.how_par=How to type the section sign
+eer:header.how_par=The section sign
+eer:mini.header.how_par=§7You need it to create decorations.
+eer:how.par.pc_header=Computer
+    eer:how.par.pc_text0= §lTo type the section sign on a computer, you need a numeric keypad:
+    eer:how.par.pc_text1=§l1.§r Turn on §oNum Lock§r or §oNL.§r §7(The label may vary)
+    eer:how.par.pc_text2=§l2.§r Hold down §oAlt.
+    eer:how.par.pc_text3=§l3.§r Type §o0167§r on the numeric keypad §7(on the right)§r.
+    eer:how.par.pc_text4=§l4.§r Release §oAlt.
+    eer:how.par.pc_text5=§l5.§r The symbol should now appear.§r
+eer:how.par.ph_header=Phone
+    eer:how.par.ph_text0= §lTo type the section sign on a phone, try the following options:§r
+    eer:how.par.ph_text1=- Find the key that switches your keyboard to symbols, then look for §l﷿§r.
+    eer:how.par.ph_text2=- If it is not there, try holding down a character such as §l"§rS§l"§r, §l"§r&§l"§r, or §l"§r%§l"§r.
+
+eer:title.how_copy_tag=How the copy text button works
+eer:header.how_copy_tag=Copying text
+eer:mini.header.how_copy_tag=§7You can copy mob names directly.
+    eer:how.copy_tag.text1=§l1.§r Click the §ounderlined§r text.
+    eer:how.copy_tag.text2=§l2.§r Press §lCtrl+A§r, then §lCtrl+C§r to copy. §7On a phone, this depends on your keyboard.
+    eer:how.copy_tag.text3=§l3.§r Then press §lCtrl+V§r to paste the name into an anvil.
+    eer:how.copy_tag.text4=If you see "§7(Not available on this tab)§r", the button does not work in this tab.
+    eer:tips.anvil_input_desc=§7Paste text here as if this were an anvil
+
+eer:title.how_hide_tab=How to hide unwanted tabs
+eer:header.how_hide_tab=Hiding tabs
+eer:mini.header.how_hide_tab=§7You can hide an unwanted tab or even an entire category.
+    eer:how.hide_tab.text0= §lTo hide a tab or category, you need access to your Minecraft files:
+    eer:how.hide_tab.text1=§l1.§r Go to §7com.mojang/resource_packs/EasterEggs/ui/_global_variables§r.
+    eer:how.hide_tab.text2=§l2.§r In this file, you can hide (§o§7true§r) or show (§o§7false§r) a tab or category.
+
+§b ==========================================================
+• ＃
+eer:nametags=Nametags	# Translate as "Nametags" (for English localization only)
+eer:screen.selector.nametags_standard=Standard nametags	# Translate as "Standard nametags" (for English localization only)
+eer:nametags.standard_header=Standard nametags §e(Actions&Stuff)
+    eer:nametag.nametag_text1= §lThis tab shows all available §especial mob Easter eggs§r.
+    eer:nametag_text1= There is also a seasonal name: '§o§lFestive§r' §7(for the holidays)§r. You can use it instead of the regular names.
+
+    eer:nametag_text2.1=§lOiia§r - the cat starts spinning, just like in the meme.
+    eer:nametag_text3.1=§lRGB§r - the slime cycles through different colors.
+    eer:nametag_text5.1=§lMoth§r - if you simply name the bee '§l§oMoth§r', its colors are chosen at random. 
+    eer:nametag_text6.1=§lChickzilla§r - the chicken becomes much larger than usual.
+    eer:nametag_text6.2=§lDennis§r - a tamed wolf gets the medallion from A Minecraft Movie.
+    eer:nametag_text7.1=§lDuck§r - there is a second variant that spawns at random.
+    eer:nametag_text8.1=§lGrizzly§7/§fFreddy§r - there is a chance they will turn black
+    eer:nametag_text8.2=§lReplica§r - if you name them '§l§oReplica§r', their body shape is chosen at random.
+//--- Don't translate the name. Like "Oiia" or "Moth" ---\\
+§6 End
+
+eer:screen.selector.nametags_halloween=Halloween nametags	# Translate as "Halloween nametags" (for English localization only)
+eer:screen.selector.nametags_halloween_v2=Halloween nametags
+    eer:nametags.halloween_header=Halloween nametags §e(Actions&Stuff)
+    eer:nametag.nametag.halloween_text1= §lThis tab shows all available §eHalloween mob Easter eggs§r.
+    eer:nametag.halloween_text1= To use them, simply §erename the mobs§r to '§o§lHalloween§r' or their respective names using a §6name tag§r.
+    eer:nametag.halloween_text2= In the §eA&S settings§r, enable '§l§oHalloween Mob Variants§r' under '§l§oSeasonal Mob Variants§r' to make mobs §espawn with§r these Easter eggs already applied.
+    eer:nametag.halloween_text3= There is also a seasonal name: '§o§lHalloween§r'. You can use it instead of the regular names.
+    eer:nametags.halloween.25_header=Halloween 2025
+    eer:nametags.halloween.26_header=Halloween 2026
+    eer:nametag.halloween_text5.1=§lVillager§r - its costume changes depending on its profession
+    eer:nametag.halloween_text5.2=§lWolf§r - its coat changes depending on the biome
+    eer:nametag.halloween_text6.1=§lCat§r - the hat texture changes each time!
+    eer:nametag.halloween_text7.1=§lSheep§r - shearing it reveals its bones
+//---  Don't translate the name. Like "Villager" or "Cat" ---\\
+§6 End
+
+eer:screen.selector.nametags_christmas=Christmas nametags	# Translate as "Christmas nametags" (for English localization only)
+eer:screen.selector.nametags_christmas_v2=Christmas nametags
+    eer:nametags.christmas_header=Christmas nametags §e(Actions&Stuff)
+    eer:nametag.nametag.christmas_text1= §lThis tab shows all available §eChristmas mob Easter eggs§r.
+    eer:nametag.christmas_text1= To use them, simply §erename the mobs§r to '§o§l§cTEST§r' or their respective names using a §6name tag§r.
+    eer:nametag.christmas_text2= In the §eA&S settings§r, enable '§l§o§cTEST§r Mob Variants§r' under '§l§oSeasonal Mob Variants§r' to make mobs §espawn with§r these Easter eggs already applied.
+    eer:nametag.christmas_text3= There is also a seasonal name: '§o§lFestive§r'. You can use it instead of the regular names.
+    eer:nametags.christmas.25_header=Christmas 2025
+    eer:nametags.christmas.26_header=Christmas 2026
+    eer:nametag.christmas_text2.1=§lNutcracker§r - the enderman puts away its drums when §epicking up a block§r.
+//---  Don't translate the name. Like "Nutcracker" ---\\
+§6 End
+
+eer:screen.selector.nametags_biome_mobs=Christmas nametags	# Translate as "Biome nametags" (for English localization only)
+    eer:nametags.biome.mobs_header=Biome nametags §e(Actions&Stuff)
+§6 End
+
+eer:screen.selector.nametags_snowy=Snowy nametags	# Translate as "Snowy nametags" (for English localization only)
+eer:screen.selector.nametags_snowy_v2=Snowy nametags
+eer:nametags.snowy_header=Snowy nametags §e(Actions&Stuff)
+    eer:nametag.nametag.snowy_text1= §lThis tab shows all available §esnowy mob Easter eggs§r.
+    eer:nametag.snowy_text1= To use them, simply §erename the mobs§r to '§o§lSnowy§r' or '§o§lFrosty§r' using a §6name tag§r.
+    eer:nametag.snowy_text2= These mobs can spawn in a §esnowy biome§r, which also applies this §6Easter egg§r to them.
+    eer:nametag.snowy_text3.1=§lCow§7/§fPig§7/§fChicken§r - these mobs must be their snowy variants.
+//---  Don't translate the name. Like "Chicken" or "Pig" ---\\
+§6 End
+
+eer:screen.selector.nametags_cherry=Cherry nametags 	## Translate as "Cherry nametags" (for English localization only)
+eer:screen.selector.nametags_cherry_v2=Cherry nametags
+    eer:nametags.cherry_header=Cherry nametags §e(Actions&Stuff)
+    eer:nametag.nametag.cherry_text1= §lThis tab shows all available §echerry mob Easter eggs§r.
+    eer:nametag.cherry_text1= To use them, simply §erename the mobs§r to '§o§lCherry§r' using a §6name tag§r.
+    eer:nametag.cherry_text2= These mobs can spawn in a §echerry biome§r, which also applies this §6Easter egg§r to them.
+    eer:nametag.cherry_text1.1=§lCow§7/§fCreeper§r - there is a '§o§lCherry§r' variant, but it only has a few petals.
+//--- Don't translate the name. Like "Cow" or "Creeper" ---\\
+§6 End
+
+eer:screen.selector.nametags_sulfur=Sulfur nametags	# Translate as "Sulfur nametags" (for English localization only)
+eer:screen.selector.nametags_sulfur_v2=Sulfur nametags
+    eer:nametag.sulfur_header=Sulfur nametags §e(Actions&Stuff)
+    eer:nametag.nametag.sulfur_text1= §lThis tab shows all available §esulfur mob Easter eggs§r.
+    eer:nametag.sulfur_text1= To use them, simply §erename the mobs§r to '§o§lSulfur§r' using a §6name tag§r.
+    eer:nametag.sulfur_text2= These mobs can spawn in §esulfur caves§r, which also applies this §6Easter egg§r to them.
+§6 End
+
+eer:screen.selector.nametags_dappled=Dappled nametags	# Translate as "Dappled nametags" (for English localization only)
+eer:screen.selector.nametags_dappled_v2=Dappled nametags
+    eer:nametags.dappled_header=Dappled nametags §e(Actions&Stuff)
+    eer:nametag.nametag.dappled_text1= §lThis tab shows all available §edappled mob Easter eggs§r.
+    eer:nametag.dappled_text1= To use them, simply §erename the mobs§r to '§o§lDappled§r' using a §6name tag§r.
+    eer:nametag.dappled_text2= These mobs can spawn in an §eautumn biome§r, which also applies this §6Easter egg§r to them.
+    eer:nametag.dappled_text1.1=§lCreeper§r - there is a '§o§lDappled§r' variant with a few petals and some mushrooms.
+§6 End
+
+eer:screen.selector.nametags_pale=Pale nametags	# Translate as "Pale nametags" (for English localization only)
+eer:screen.selector.nametags_pale_v2=Pale nametags
+    eer:nametags.pale_header=Pale nametags §e(Actions&Stuff)
+    eer:nametag.nametag.pale_text1= §lThis tab shows all available §epale mob Easter eggs§r.
+    eer:nametag.pale_text1= To use them, simply §erename the mobs§r to '§o§lPale§r' using a §6name tag§r.
+    eer:nametag.pale_text2= These mobs can spawn in a §epale biome§r, which also applies this §6Easter egg§r to them.
+§6 End
+
+eer:screen.selector.nametags_baby=Baby nametags	# Translate as "Baby nametags" (for English localization only)
+    eer:nametag.baby_header=Baby nametags §e(Actions&Stuff)
+    eer:nametag.nametag.baby_text1= §lThis tab shows all available §ebaby mob Easter eggs§r.
+    eer:nametag.baby_text1= To use them, simply §erename the mobs§r to '§o§lBaby§r' using a §6name tag§r.
+    eer:nametag.baby_text2=§c- Most Easter eggs do not work with '§lVanilla Experience (32x)§r§c' or even '§lFull Experience (64x)§r§c' as of version 1.14
+    eer:nametag.baby_text3= If these mobs are §ebabies§r, this §ealso applies§r the §6Easter egg§r to them.
+
+§b ==========================================================
+
+eer:props=Props	# Translate as "Props" (for English localization only)
+eer:screen.selector.props_deco=Decorations	# Translate as "Decorations" (for English localization only)
+    eer:props.deco_header=Decorations §e(Actions&Stuff)
+    eer:props.deco_text1= §lThis tab shows all available §edecoration Easter eggs§r.
+    eer:props.deco_text2.1= §lAny Mushroom§r - rotating the armor stand by 45° adds more mushrooms.
+    eer:props.deco_text3.1= §lMangrove Door§r - interact to open the coffin.
+    eer:props.deco_text3.2= §lChiseled Stone Bricks§r - a zombie crawls out of this grave at night.
+    eer:props.deco_text4.1= §lWheat§r - this scarecrow comes to life at night.
+    eer:props.deco_text4.2= §lTwisting Vines§7 /  §fWeeping Vines§r - rotating the armor stand by 45° makes the candy cane larger.
+    eer:props.deco_text6.1= §lPufferfish§r - interact to change the balloons!
+    eer:props.deco_text6.2= §lCocoa Beans§r - knock three times to see the gingerbread man!
+    eer:props.deco_text7.1= §lWeb[1]§r - place any trapdoor under the armor stand to make confetti appear!
+    eer:props.deco_text7.2= §lWeb[2]§r - place trapdoors in front of the goal and a glass pane in the net for confetti.
+    eer:props.deco_text7.3= §lWeb[3]§r - place a glass pane in the net.
+    eer:props.deco_text8.1= §lCopper Bulb§r - click to change the numbers. You can place several in a row.
+    eer:props.deco_text8.2= §lCopper Lantern§r - interact to cycle through four states: §7Up white, Down white, Up RGB, Down RGB§r.
+    eer:props.deco_text8.3= §lGlow Item Frame§r - use it to change the object's outer shape.
+    eer:props.deco_text8.4= §lWhite Wool Stairs§r - the color of the stairs does not matter; any color works.
+    eer:props.deco_text8.5= §lLeather§r - click to change the current position.
+    eer:props.deco_text8.6= §lCampfire§r - click to change the campfire's state: §7Burning, Dying out, Extinguished, or Unlit§r.
+    eer:props.deco_text8.7= §lPale oak Trapdoor§r - interact to change the position, size, and speed.
+    eer:props.deco_text8.8= §lSpruce Boat§r - interact to open it or change its position.
+    eer:props.deco_text9.1= §lStick§r - interact to change the position and quantity.
+    eer:props.deco_text9.2= §lSpruce Fence§r - interact to make the weapon rack larger.
+//--- Don't translate the name. Like "Wheat" or "Pufferfish" ---\\
+§6 End
+
+eer:screen.selector.props_plush=Plushies
+eer:screen.selector.props_plush_v2=Plushies
+    eer:props.plush_header=Plushies §e(Actions&Stuff)
+    eer:props.plush_text1= §lThis tab shows all available §eplushie Easter eggs§r.
+§6 End
+
+eer:screen.selector.props_presents=Presents
+eer:screen.selector.props_presents_v2=Presents
+    eer:deco.presents_header=Presents §e(Actions&Stuff)
+    eer:props.presents_text1= §lThis tab shows all available §epresent Easter eggs§r.
+    eer:props.presents_text2= All §6presents §estart out closed§r. They §eopen §ronly when you §einteract§r with them.
+§6 End
+
+eer:screen.selector.props_stockings=Stockings
+eer:screen.selector.props_stockings_v2=Stockings
+    eer:props.stockings_header=Stockings §e(Actions&Stuff)
+    eer:props.stockings_text1= §lThis tab shows all available §estocking Easter eggs§r.
+    eer:props.stockings_text2= Then§e dip§n leather boots§e into a cauldron of dyed water§r and equip them on an §earmor stand§r.
+    eer:props.stockings_text3= §cTo make §lnew stockings,§r§c first §lempty the cauldron§r§c of §ldyed water.
+    eer:props.stockings_text4= What does "2 dyes" mean? It means you need to §eadd both of the listed dyes§r.
+§6 End
+
+eer:screen.selector.props_rugs=Rugs
+eer:screen.selector.props_rugs_v2=Rugs
+    eer:props.rugs_header=Rugs §e(Actions&Stuff)
+    eer:props.rugs_text1= §lThis tab shows all available §erug Easter eggs§r.
+    eer:props.rugs_text2= §eInteract§r to make the §6rugs§r appear.
+    eer:props.rugs_text3= §6Rugs§r can be combined to make a §elarger rug§r!
+§6 End
+
+eer:screen.selector.props_flags=Flags
+eer:screen.selector.props_flags_v2=Flags
+    eer:props.flag_header=Flags §e(Actions&Stuff)
+    eer:props.flags_text1= §lThis tab shows all available §eflag Easter eggs§r.
+    eer:props.flags_text2= Also give the §earmor stand§r a banner (any banner works).
+    eer:props.flags_text3= §cTo make §lnew flags,§r§c first §lempty the cauldron§r§c of §ldyed water.
+    eer:props.flags_text0= Flag variants available through interaction:
+    eer:props.flags_text0.1=§l[1]§r - placed on the §efloor§r.
+    eer:props.flags_text0.2=§l[2]§r - placed on a §ewall§r.
+    eer:props.flags_text0.3=§l[3]§r - placed on the §efloor§r.
+    eer:props.flags_text0.4=§l[4]§r - the flag hangs lower in this position, making it useful for more than just fences.
+    eer:props.flags_text4= §lItem§r - the §ecolor§r used to §6dye §ethe boots§r.
+    eer:how.flag_text5= Shows the §ecolor of the §nleather boots§r for the §earmor stand§r.
+    eer:props.flags_text6= Indicates that §eany banner§r can be used for the §earmor stand§r.
+//--- Don't translate the name. Like "Item" ---\\
+§6 End
+
+eer:screen.selector.props_placeable=Placeable items
+    eer:props.placeable_header=Placeable items §e(Actions&Stuff)
+    eer:props.placeable_text1= §lThis tab shows all available §eplaceable item Easter eggs§r.
+    eer:props.placeable_text2= To use them, simply rename an §earmor stand§r to four symbols, "§l﷿﷿﷿﷿§r", or "§lItem§r" using a §6name tag§r.
+    eer:props.placeable_text3= Then give the §earmor stand §6any §eitem§r. §7(Absolutely any item works)
+    eer:props.placeable_text4=- §eInteract§r to change the position of the §6items/blocks§r.
+    eer:props.anim.placeable_header=Animated items
+    eer:props.placeable_text5= Most importantly, remember that absolutely any item works. Interact to change the item's position.
+    eer:props.placeable_text6= All models look the same as they do in your hand, so you can preview their appearance. 
+    eer:placeable_text2.1= §lAny Bucket§r - any bucket containing an entity works.
+§6 End
+
+eer:screen.selector.props_cushion=Cushions
+    eer:props.cushion_header=Cushions §e(Actions&Stuff)
+    eer:props.cushion_text1= §lThis tab shows all available §ecushion Easter eggs§r.
+    eer:props.cushion_text2= To use them, simply §erename the cushion§r using an §6anvil§r. 
+    eer:props.cushion_text3=- To hide the name, use lowercase letters with no spaces and put the §l﷿§r symbol before each letter. Alternatively, click the "§7Invisible variant§r" button, remove the star at the end, and copy the text.
+    eer:how.cushion_text1= §lItem§r - which §eitem to use§r.
+    eer:how.cushion_text2= §lNametag§r - what to name the §ecushion§r to activate the §6Easter egg§r.
+    eer:how.cushion_text3= Shows the §ecushion color§r. §7(Any color usually works)
+    eer:how.cushion_text4= Indicates that you can use §eany cushion color§r to change the §etexture§r.
+    eer:mini.header.cushion=§7Use string to make the decoration look right.
+
+eer:title.couch=Couches
+    eer:props.couch_text0= All couch variants:
+    eer:props.couch_text1= Most importantly, remember to include the text shown above when changing the cushion's color.
+
+eer:title.chair=Chairs
+
+eer:title.bush=Bushes
+    eer:mini.header.bush=§7Bushes, leaves, and ground cover.
+
+eer:title.lamp=Lamps
+    eer:mini.header.lamp=§7They glow beautifully, as if RTX were enabled.
+    
+eer:title.misc=Miscellaneous
+    eer:mini.header.misc=§7A little variety for this tab.
+    eer:props.misc_text1= §lWhoopee§r - sitting on the cushion produces "heavenly sounds".
+    eer:props.misc_text2= §lInvisible§r - the cushion becomes completely invisible.
+
+eer:title.plate=Plates
+    eer:mini.header.plate=§7You can put food on them using placeable items (§l﷿﷿﷿﷿§r).
+
+eer:title.quilted=Patterns
+    eer:mini.header.quilted=§7Beautiful patterns for your cushions!
+
+
+eer:title.mushroom=Mushrooms
+    eer:mini.header.mushroom1=§7Hey, that's my mushroom! 
+    eer:mini.header.mushroom2=§7I'm eating it, see? There's a bite taken out of it!
+    eer:mini.header.mushroom3=§8§oA Russian meme
+
+eer:title.planter=Planters
+    eer:mini.header.planter=§7Pots for all kinds of plants.
+    eer:props.planter_text1= You can place a block inside these pots. I recommend dirt.
+
+eer:title.basket=Baskets
+    eer:mini.header.basket=§7You can put items in them using placeable items (§l﷿﷿﷿﷿§r).
+
+eer:title.block=Slabs
+    eer:mini.header.block=§7Almost like slabs, but you can sit on them!
+    eer:props.block_text2= §lTerracotta§r - changing the cushion's color should change its texture, but it does not.
+
+eer:title.log=Logs
+    eer:mini.header.log=§7A comfy place to sit and think.
+§6 End
+
+
+eer:screen.selector.props_minecarts=Minecarts
+    eer:props.minecarts_header=Minecarts §e(Actions&Stuff)
+    eer:props.minecarts_text1= §lThis tab shows all available §eminecart Easter eggs§r.
+§6 End
+
+eer:screen.selector.props_sulfur_cube=Cubes
+    eer:props.sulfur.cube_header=Cubes §e(Actions&Stuff)
+    eer:props.sulfur.cube_text1= §lThis tab shows all available §esulfur cube Easter eggs§r.
+    eer:props.sulfur.cube_text2= To use them, simply §erename the sulfur cube§r using a §6name tag§r.
+    eer:props.sulfur.cube_text3=- You can apply §ecolors§r to them. To do so, add the desired color at the §estart of the §6name tag§r. 
+    eer:props.sulfur.cube_text4=• For example: §7"Golf Ball"§r -> §7"Green Golf Ball"§r.
+    eer:props.sulfur.cube_text5=- Oreville's official map with 13 minigames:
+    eer:props.sulfur.cube_text1.1= §lLarge§r - the sulfur cube becomes §elarge§r.
+    eer:props.sulfur.cube_text1.2= §lBlock§r - the sulfur cube becomes §ethe size of a block§r.
+    eer:props.sulfur.cube_text1.3= §lSmall§r - the sulfur cube §eshrinks§r to a §esmall size§r.
+    eer:props.sulfur.cube_text2.1= §lGolf Ball§r - available colors: §7"Green, Orange, Pink, Yellow"§r
+    eer:props.sulfur.cube_text3.1= §lBowling Ball§r - available colors: §7"Blue, Green, Orange, Pink, Red, White"§r
+    eer:props.sulfur.cube_text3.2= §lBowling Pin§r - use a bucket to stand the pin back up.
+    eer:props.sulfur.cube_text3.3= §lCurling Stone§r - available colors: §7"Blue, Green, Red, Yellow"§r
+    eer:props.sulfur.cube_text4.1= §lBilliards Ball§r - available colors: §7"Black, Blue, Brown, Green, Pink, Red, White, Yellow"§r
+    eer:props.sulfur.cube_text4.2= §lBilliards Ball Spot§r - available colors: §7"Maroon, Black, Blue, Green, Orange, Purple, Red, Yellow"§r
+    eer:props.sulfur.cube_text4.3= §lBilliards Ball Stripe§r - available colors: §7"Maroon, Blue, Green, Orange, Purple, Red, Yellow"
+    eer:props.sulfur.cube_text4.4= §lPlastic Ball§r - available colors: §7"Blue, Green, Pink, Red, Yellow"§r
+    eer:props.how.sulfur.cube_text2= §lItem§r - the §erecommended§r item to give to the §esulfur cube§r.
+    eer:props.how.sulfur.cube_text3= Shows the §erecommended§r item to give to the §esulfur cube§r.
+//--- Don't translate the name. Like "Plastic Ball" or "Green" ---\\
+
+§b ==========================================================
+
+eer:other=Other
+eer:screen.selector.other_blocks=Secret blocks
+    eer:other.blocks_header=Secret blocks §e(Actions&Stuff)
+    eer:other.blocks_text1= §lThis tab shows all available §esecret blocks§r.
+    eer:other.blocks_text2= To use them, combine two slabs into one block.
+    eer:other.blocks_text5.1= §lPrismarine Slab§r - its colors shift, just like the regular block.
+    eer:other.blocks_text7.1= §lMud Brick Slab§r - its texture differs from the regular block.
+§6 End
+
+eer:screen.selector.other_morphs=Morphs
+    eer:other.morph_header=Morphs §e(Actions&Stuff)
+    eer:other.morph_text1= §lThis tab shows all available §emorphs§r.
+    eer:other.morph_text2= To use them, open the §e§lActions&Stuff settings§r.
+    eer:other.morph_text3= Then §efind the§r '§l§oMorphs§r' option and §echoose§r what you want to §etransform into§r.
+    eer:other.morph_text4=- §eMorphs are only visible to you§r and do not affect §eother players§r.
+    eer:other.morph_text1.1=§lMine me§r - a baby version of your skin.
+    eer:other.morph_text2.1=§lRussell§r - the foliage on your character changes color depending on the biome.
+§6 End
+
+eer:screen.selector.other_hats=Hats
+    eer:other.hats_header=Hats §e(Actions&Stuff)
+    eer:other.hats_text1= §lThis tab shows all available §ehats§r.
+    eer:other.hats_text2= To use them, you need §eoperator permissions§r. Then enter the §ecommand§r:
+    eer:other.hats_text3=/replaceitem entity @s slot.armor.head 0 <Item>
+    eer:other.hats_text4=- §lExample: §b/replaceitem entity @s slot.armor.head 0 §ocactus
+§6 End
+
+eer:screen.selector.other_costumes=Costumes
+    eer:other.costumes_header=Costumes §e(Actions&Stuff)
+    eer:other.costumes_text1= §lThis tab shows all available §ecostumes§r.
+    eer:other.costumes_text2= To use them, you need §esmithing templates§r.
+    eer:other.costumes_text3= Then use these §etemplates to trim §nleather armor§r.
+    eer:other.costumes_text4=§a- You can make just one armor piece to get a Santa hat.
+    eer:other.costumes_text5=§c- Only works if you set §l§eActions&Stuff§r§c to '§lFull Experience (64x)'
+§6 End
+
+eer:screen.selector.other_poses=Poses
+    eer:other.poses_header=Poses §e(Actions&Stuff)
+    eer:other.poses_text1= §lThis tab shows all available §eposes§r.
+    eer:other.poses_text2= §lSit§r - this pose lets you sit down. To use it, §ehold Shift for 5 seconds§f while §elooking down.
+
+§b ==========================================================
+
+eer:dop=Extras
+eer:screen.selector.dop_terms_of_use=Terms of Use
+    eer:Terms_of_Use_header=Terms of Use
+    eer:Terms_of_Use.yes_header= §lYou §aare allowed to§r:
+    eer:Terms_of_Use.yes_text1= Edit the textures for §epersonal use§r only.
+    eer:Terms_of_Use.yes_text2= Create §evideo content§r for various platforms.
+
+    eer:Terms_of_Use.not_header= §lYou §care NOT allowed to§r:
+    eer:Terms_of_Use.not_text1= Distribute the texture pack §ethrough other links§r. Only use the official pages: §l§aMCPEDL§r or §l§vCurseForge§r§r.
+    eer:Terms_of_Use.not_text2= Publish a §emodified version of the texture pack§r.
+§6 End
+
+eer:screen.selector.dop_changelog=Changelog
+    eer:changelog_header1=Changelog
+    eer:changelog_header2=§7§lVersion:§r§7 v2.2_1.14 (**.12.2026)
+§c ==========================================================
+    eer:changelog.pack_header=Easter Eggs Rename §eA&S§7 v2.2:
+    eer:changelog.pack_text1.1= Added a new Biome mobs tab for biome-specific mobs.
+    eer:changelog.pack_text1.2= Tabs are now grouped into categories to make the list easier to browse.
+    eer:changelog.pack_text1.3= You can now zoom in on images for a closer look! §7(Click the magnifying glass at the top, then click the image itself)
+    eer:changelog.pack_text1.4= You can now copy the equip command directly from the Hats tab!
+    eer:changelog.pack_text1.5= You can now choose how to open the menu in the texture pack settings.
+    eer:changelog.pack_text1.6= Added a new button to the Information tab to celebrate the texture pack's anniversary §7(along with an Easter egg)
+    eer:changelog.pack_text1.7= Reworked the creation date, update date, and version labels in the Information tab. §7(Hover over the icons for details)
+    eer:changelog.pack_text1.8= Updated the texture pack's logo. It now has a Santa hat!
+    eer:changelog.pack_text1.9= The copy names button now supports other languages §7(it was previously English-only).
+    eer:changelog.pack_text1.10= The Brazilian Portuguese translation is now done by human translators instead of AI.
+    eer:changelog.pack_text1.11= Removed Chinese because the translator is no longer responding.
+    eer:changelog.pack_text1.12= A&S-related tabs can no longer be disabled through the _global_variables file.
+    eer:changelog.pack_text1.13= Fixed uneven spacing in the tab with my links.
+    eer:changelog.pack_text1.14= Removed the menu button from the anvil because it made the anvil take longer to open.
+    eer:changelog.pack_text1.15= Moved the Halloween mobs tab into Standard nametags §7(alongside Christmas mobs).
+
+
+    eer:changelog.ans_header=§eActions And Stuff§7 v1.14:
+    eer:changelog.ans_text1= New tabs: §7(Christmas mobs)
+    eer:changelog.ans_text2= Updated tabs: §7(-)
+    eer:changelog.ans_text.link=You can find the full changelog here:
+§c ==========================================================
+§6 End
+
+eer:screen.selector.dop_my_project=My projects
+    eer:project_header=My projects
+    eer:project.standcraft_header=StandCraft A&S
+    eer:project.standcraft_text1=§lStandCraft A&S§r - Actions & Stuff in one click: no anvil, no XP, no confusion, and no invisible characters. Place a ready-made armor stand instantly!
+
+    eer:project.item.finder_header=Item Finder
+    eer:project.item.finder_text1=§lItem Finder§r - highlights an item when you hold a matching item in your inventory. You can also change the highlight color.
+
+    eer:project.joinleave_header=JoinLeave
+    eer:project.joinleave_text1=§lJoinLeave§r - a texture pack that changes the system message when a player joins or leaves.
+
+    eer:project.bongocat_header=Bongo Cat Overlay
+    eer:project.bongocat_text1=§lBongo Cat Overlay§r - this texture pack adds Bongo Cat to the corner of your screen, complete with animated screen taps!
+//--- Don't translate the name. Like "Item Finder" or "JoinLeave" ---\\
+
+eer:secrets_header=Secret tab
+eer:secrets_mini.header=You found a hidden category! Turn off copy mode to hide it again.
+eer:screen.selector.cats=Easter Cats Rename A&M
+eer:screen.selector.beta_eer=Old Version of EER-A&S
+eer:hover.create_meow=Meow creation date
+eer:hover.update_meow=Last meow update
+eer:hover.version_meow=Meow texture pack version
+eer:description_meow= This texture pack adds a guide to the pause menu. Use it to explore all the cat Easter eggs in §eActions&Meow§r.
+eer:warn_meow= §cThis texture pack does not add animations or name-based Easter eggs. It adds cats!§r
+eer:pack.autor_header_meow=Important Cats
+eer:pack.autor.oreville_meow=§7Providing early access to A&M updates
+eer:pack.gratitude_text1_meow=Thank you to §lMilka901§r for permission to add cats from the §lEaster Eggs Rename A&S texture pack:
+
+eer:old_ui_pack.header1= You are looking at the very first beta of Easter Eggs Rename A&S. It was added to celebrate this texture pack's first anniversary. 
+eer:old_ui_pack.header2= The idea came about on December 8, 2025. The first beta test was on December 31, 2025, and the pack was released on January 10, 2026.
+eer:old_ui_pack.header3= All the text is in English because I am too lazy to localize it. All images are taken from the current version, so they look unchanged from what you see today.
+eer:old_ui_pack.header4= Originally, all the tabs really were combined into one, but I decided to move away from that.
+
+§6 End
+
+eer:screen.selector.dop_youtube-YouTube
+eer:youtube_header-YouTuber reviews
+eer:youtube_header.text1-§7Want to be on the list? Review Easter Eggs Rename A&S on YouTube. Requirements:\n• Include a download link from §aMCPEDL§7 or §6CurseForge§7 in the description.\n• At least 100 views.
+
+eer:chanel.name-Milka901
+eer:lang.name-Russian (Russia)
+eer:version.name-v2.0_1.12
+
+§b ==========================================================
+
+eer:title.how_button=How to use and additional information
+
+    eer:how_text1= To use it, simply §erename the mob§r using a §6name tag§r.
+    eer:how_text2= §lMobe§r - which §emobs§r you can use the §6name tag§r on.
+    eer:how_text3= §lNametag§r - what to name the §emob§r to activate the §6Easter egg§r.
+    eer:how_text4= §lVersion§r - which version of §e§lActions&Stuff§r this §6Easter egg§r is for.
+    eer:how_text5= This Easter egg only works in the §eFull Experience (64x)§r pack as of §eversion §l1.14§r
+    eer:how_text6= Facts or additional information about the mob.
+
+    eer:how_text7= To use it, rename an §earmor stand§r to two symbols, "§l﷿﷿§r", or "§lProp§r" using a §6name tag§r.
+    eer:how_text8= Then give the §earmor stand§r the required §eitem§r.
+    eer:how_text9= §lItem§r - which §eitem§r to give to the §earmor stand§r.
+    eer:how_text10= Shows the §eitem§r for the §earmor stand§r.
+    eer:how_text11= Facts or additional information about the decoration.
+    eer:how_text12= Indicates that §eany ore§r can be used with the §etemplate§r.
+    eer:how_text13= Shows the §eitem§r used to §etrim the armor§r.
+    eer:how_text14= §lUse§r - to §eget it§r, you need to §einteract§r with the original §6plushie§r.
+
+    eer:how_text15= §lArmor Stand§r - the §eexample§r shown on an §earmor stand§r.
+    eer:how_text16= §lItem§r - which §eitem§r to §6give to the §earmor stand§r.
+// Don't translate the name. Like "Mobe" or "Item"
+
+eer:alt_text1=§7Invisible variant
+eer:alt_text2=§7Show more...
+eer:alt_text3=§7Show commands...
+howtoplay.error_header=Oops, something went wrong!
+howtoplay.error_text=Try moving §lEaster Eggs Rename §eA&S§r above your §lUI§r texture pack, or try disabling the §lconflicting pack§r altogether:
+eer:zoom_preview=§7Click outside the image or press Esc to close
+eer:copy.names_unavailable=§7Not available on this tab
+eer:copy.names_show=Show names to copy
+eer:copy.names_hide=Hide names to copy
+eer:zoom_show=Enable image zoom
+eer:zoom_hide=Disable image zoom
