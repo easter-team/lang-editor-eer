@@ -82,8 +82,6 @@ body.ready #loadPanel{display:none}
 .load-hint{color:var(--dim);font-size:11.5px;margin-top:11px;line-height:1.6}
 
 .rangebar{display:flex;align-items:center;gap:12px;margin-bottom:10px;flex-wrap:wrap}
-.count-lbl{font:700 12px var(--mono);color:var(--muted)}
-.count-lbl b{color:var(--green3)}
 #rangeInfo{font:600 11px var(--mono);color:var(--dim)}
 #rpop{position:fixed;z-index:500;display:none;width:230px;background:var(--panel2);border:1px solid var(--line3);border-radius:11px;box-shadow:0 16px 44px #000c;padding:11px}
 #rpop.show{display:block}
@@ -151,6 +149,7 @@ mark{background:#f0a83233;color:#f6d492;border-radius:3px;padding:0 1px}
 .rt-ta::selection{background:#2f9e4f55;color:transparent}
 .rt-code{opacity:.85}
 .rt-nl{color:var(--green3);background:#5fd36f26;border-radius:3px;box-shadow:0 0 0 1px #5fd36f55}
+.rt-uni{color:var(--gold2);background:#f0a83222;border-radius:3px;box-shadow:0 0 0 1px #f0a83255}
 .d-count{font:600 10.5px var(--sans);color:var(--dim);margin-top:5px;text-align:right}
 
 #cpick,#spick{position:fixed;z-index:500;display:none;background:var(--panel2);border:1px solid var(--line3);border-radius:11px;box-shadow:0 16px 44px #000c;padding:9px}
@@ -163,7 +162,7 @@ mark{background:#f0a83233;color:#f6d492;border-radius:3px;padding:0 1px}
 .cp-sw{width:16px;height:16px;border-radius:4px;background:var(--c);border:1px solid #0009;box-shadow:inset 1px 1px 0 #ffffff2e;flex:none}
 .cp-item small{margin-left:auto;color:var(--dim);font:600 9.5px var(--mono)}
 .cp-sub{font:700 9.5px var(--sans);color:var(--dim);text-transform:uppercase;letter-spacing:.7px;margin:10px 2px 6px}
-.cp-fmt{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.cp-fmt{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
 .cp-fmt button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border-radius:7px;border:1px solid var(--line2);background:var(--panel);color:var(--ink)}
 .cp-fmt button:hover{border-color:var(--gold);background:#33270f}
 .cp-fmt .g{font:700 14px var(--sans);line-height:1}
@@ -176,6 +175,7 @@ mark{background:#f0a83233;color:#f6d492;border-radius:3px;padding:0 1px}
 .sp-item small{font:600 8px var(--mono);color:var(--dim)}
 .gchar{font:400 18px var(--mc);line-height:1}
 .sp-empty{color:var(--dim);font:600 11px var(--sans);padding:6px 2px}
+.sp-hint{margin-top:8px;border-top:1px solid var(--line);padding-top:7px;font:600 10px var(--sans);color:var(--dim);line-height:1.5}
 
 footer{max-width:1560px;margin:0 auto;padding:14px 18px 40px;display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between;color:var(--dim);font:600 11.5px var(--sans)}
 footer .files code{font:700 11px var(--mono);color:var(--green3)}
@@ -321,7 +321,6 @@ kbd{font:700 10px var(--mono);border:1px solid var(--line2);border-bottom-width:
       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h7"/></svg>
       <span id="rangeLbl">Диапазон строк</span>
     </button>
-    <span class="count-lbl" id="countLbl"></span>
     <span id="rangeInfo"></span>
   </div>
   <section class="table-wrap">
@@ -432,9 +431,15 @@ function hash(str){let h=5381;for(let i=0;i<str.length;i++)h=((h<<5)+h+str.charC
 function copyText(t){if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(t);
  return new Promise(res=>{const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();res();});}
 
+/* иконки: в редакторе — \uXXXX, в значении/превью/файле — сам символ */
+const PUA=/[\uE000-\uF8FF]/g, UNI=/\\u([0-9a-fA-F]{4})/g;
+const uniEsc=ch=>'\\u'+ch.codePointAt(0).toString(16).toUpperCase().padStart(4,'0');
+function rawToEsc(s){return String(s).replace(PUA,uniEsc);}
+function escToRaw(s){return String(s).replace(UNI,(m,h)=>{const cp=parseInt(h,16);return cp>=0xE000&&cp<=0xF8FF?String.fromCharCode(cp):m;});}
+
 const MC={'0':'#000000','1':'#0000AA','2':'#00AA00','3':'#00AAAA','4':'#AA0000','5':'#AA00AA','6':'#FFAA00','7':'#AAAAAA','8':'#555555','9':'#5555FF','a':'#55FF55','b':'#55FFFF','c':'#FF5555','d':'#FF55FF','e':'#FFFF55','f':'#FFFFFF','g':'#DDD605'};
 const MC_NAME={'0':'Чёрный','1':'Тёмно-синий','2':'Тёмно-зелёный','3':'Бирюзовый','4':'Тёмно-красный','5':'Пурпурный','6':'Золотой','7':'Серый','8':'Тёмно-серый','9':'Синий','a':'Зелёный','b':'Голубой','c':'Красный','d':'Розовый','e':'Жёлтый','f':'Белый','g':'Minecoin','r':'Сброс'};
-const STYLE='klmnor';
+const STYLE='klor'; /* Bedrock: только §k §l §o §r */
 function codeDisplay(c){c=c.toLowerCase();if(MC[c])return lighten(MC[c]);if(c==='k')return'#d4c0f0';if(c==='r')return'#93a697';return'#f0a832';}
 const IC={
 eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
@@ -450,7 +455,7 @@ const rows=new Map();let order=[];let sourceHash='',lastEnText=null,loaded=false
 const state={query:'',keysOn:true,range:null};
 let stickers=[];
 const SHEET_URL='glyph_E5.png';let sheetReady=false;
-const LS='langeditor.v7';
+const LS='langeditor.v8';
 const hist={undo:[],redo:[]};
 
 /* ---------- парсинг ---------- */
@@ -501,40 +506,26 @@ function build(enText){
  $('#btnExport').disabled=false;$('#btnImport').disabled=false;
  syncKeysBtn();renderAll();persistNow();}
 
-/* ---------- иконки из бандла ---------- */
-const meas=document.createElement('span');
-meas.style.cssText='position:absolute;visibility:hidden;white-space:pre;left:-9999px;top:0';
-document.body.appendChild(meas);
-let charW={};
-function measure(ch){if(charW[ch]!=null)return charW[ch];
- const cs=getComputedStyle(dEdit);
- meas.style.fontFamily=cs.fontFamily;meas.style.fontSize=cs.fontSize;meas.style.fontWeight=cs.fontWeight;meas.style.letterSpacing=cs.letterSpacing;
- meas.textContent=ch;const w=meas.getBoundingClientRect().width;charW[ch]=w;return w;}
+/* ---------- иконки ---------- */
 function spriteHtml(ch,tile){const cp=ch.codePointAt(0);
  if(!sheetReady||cp<0xE500||cp>0xE5FF)return esc(ch);
  const idx=cp-0xE500,row=idx>>4,col=idx&15;
  return`<span class="glyph" style="width:${tile}px;height:${tile}px;background-size:${tile*16}px ${tile*16}px;background-position:-${col*tile}px -${row*tile}px;background-image:url('${SHEET_URL}')"></span>`;}
-function spriteReplace(h,tile){if(!sheetReady)return h;return h.replace(/[-]/g,ch=>spriteHtml(ch,tile||18));}
-function spriteEd(ch){const cp=ch.codePointAt(0);
- if(!sheetReady||cp<0xE500||cp>0xE5FF)return esc(ch);
- const w=Math.max(measure(ch),6);
- const idx=cp-0xE500,row=idx>>4,col=idx&15;
- return`<span class="glyph" style="width:${w}px;height:15px;background-size:${w*16}px ${w*16}px;background-position:-${col*w}px -${row*w}px;background-image:url('${SHEET_URL}')"></span>`;}
-function edSprite(h){if(!sheetReady)return h;return h.replace(/[-]/g,spriteEd);}
+function spriteReplace(h,tile){if(!sheetReady)return h;return h.replace(/[\uE500-\uE5FF]/g,ch=>spriteHtml(ch,tile||18));}
 (function probe(){const img=new Image();
- img.onload=()=>{sheetReady=true;charW={};renderTable();if(drawerKey!=null){syncHl(dEdit,dHl);drawerPreview();}if(spick.classList.contains('show'))renderSpick();};
+ img.onload=()=>{sheetReady=true;renderTable();if(drawerKey!=null)drawerPreview();if(spick.classList.contains('show'))renderSpick();};
  img.onerror=()=>{sheetReady=false;};
  img.src=SHEET_URL;})();
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{charW={};if(drawerKey!=null)syncHl(dEdit,dHl);});
 function collectStickers(){const set=new Set();
- rows.forEach(r=>{[r.en,r.pt].forEach(v=>{if(!v)return;const m=v.match(/[-]/g);if(m)m.forEach(c=>set.add(c));});});
+ rows.forEach(r=>{[r.en,r.pt].forEach(v=>{if(!v)return;const m=v.match(/[\uE000-\uF8FF]/g);if(m)m.forEach(c=>set.add(c));});});
  stickers=[...set].sort((a,b)=>a.codePointAt(0)-b.codePointAt(0));
  $('#dSticker').style.display=stickers.length?'':'none';
  if(spick.classList.contains('show'))renderSpick();}
 
 /* ---------- отображение ---------- */
-function tokenHtml(h){return h.replace(/§([0-9a-fk-org])/gi,(m,c)=>{const col=codeDisplay(c);
+function tokenHtml(h){return h.replace(/§([0-9a-fgklor])/gi,(m,c)=>{const col=codeDisplay(c);
   return`<span class="tok-code" style="--tc:${col};--tcb:${rgba(MC[c.toLowerCase()]||'#f0a832',0.13)}">§${esc(c)}</span>`;})
+ .replace(/\\u([0-9a-fA-F]{4})/g,'<span class="tok-nl">\\u$1</span>')
  .replace(/\\n/g,'<span class="tok-nl">\\n</span>')
  .replace(/%(\d+\$)?[sd]/g,m=>`<span class="tok-ph">${m}</span>`);}
 function markHtml(raw,q){const low=raw.toLowerCase(),ql=q.toLowerCase();let out='',i=0;
@@ -569,7 +560,6 @@ function renderTable(){
  const arr=visibleRows();const frag=[];
  arr.forEach(r=>{frag.push(`<div class="row st-${r.pt!=null?'done':'missing'}" data-key="${esc(r.key)}">${rowInner(r)}</div>`);});
  rowsEl.innerHTML=frag.join('');
- $('#countLbl').innerHTML=`Строк: <b>${rows.size}</b>`+(arr.length!==rows.size?` · показано ${arr.length}`:'');
  $('#empty').classList.toggle('show',arr.length===0);
  $('#emptyText').textContent=state.query?`По запросу «${state.query}» ничего не найдено.`:(state.range?'В этом диапазоне нет строк.':'Файл не содержит строк.');
  collectStickers();}
@@ -599,30 +589,34 @@ function makeSetOp(key,after){const r=rows.get(key);const before=r.pt;const labe
 
 /* ---------- редактор ---------- */
 function hlRender(raw){
- let color=null,bold=false,italic=false,under=false,strike=false;
+ let color=null,bold=false,italic=false;
  let out='',buf='',st=null;
- const snap=()=>({color,bold,italic,under,strike});
- const same=(a,b)=>a&&b&&a.color===b.color&&a.bold===b.bold&&a.italic===b.italic&&a.under===b.under&&a.strike===b.strike;
+ const snap=()=>({color,bold,italic});
+ const same=(a,b)=>a&&b&&a.color===b.color&&a.bold===b.bold&&a.italic===b.italic;
  const flush=()=>{if(!buf)return;const s=st,css=[];
   if(s.color)css.push('color:'+s.color);
   if(s.bold)css.push('text-shadow:1px 0 0 currentColor');
   if(s.italic)css.push('font-style:italic');
-  const d=[];if(s.under)d.push('underline');if(s.strike)d.push('line-through');if(d.length)css.push('text-decoration:'+d.join(' '));
-  const html=edSprite(esc(buf));
-  out+=css.length?`<span style="${css.join(';')}">${html}</span>`:html;buf='';};
+  out+=css.length?`<span style="${css.join(';')}">${esc(buf)}</span>`:esc(buf);buf='';};
  for(let i=0;i<raw.length;i++){const ch=raw[i];
   if(ch==='\\'&&raw[i+1]==='n'){flush();out+='<span class="rt-nl">\\n</span>';i++;continue;}
+  if(ch==='\\'&&raw[i+1]==='u'&&/^[0-9a-fA-F]{4}$/.test(raw.slice(i+2,i+6))){
+   flush();out+=`<span class="rt-uni">${esc(raw.slice(i,i+6))}</span>`;i+=5;continue;}
   if(ch==='§'&&i+1<raw.length){const c=raw[i+1].toLowerCase();
    if(MC[c]||STYLE.includes(c)){flush();
     out+=`<span class="rt-code" style="color:${codeDisplay(c)}">§${esc(raw[i+1])}</span>`;
     if(MC[c])color=MC[c];
-    else if(c==='r'){color=null;bold=italic=under=strike=false;}
-    else if(c==='l')bold=true;else if(c==='o')italic=true;else if(c==='n')under=true;else if(c==='m')strike=true;
+    else if(c==='r'){color=null;bold=italic=false;}
+    else if(c==='l')bold=true;else if(c==='o')italic=true;
     i++;st=snap();continue;}}
   const cur=snap();if(!same(st,cur)){flush();st=cur;}
   buf+=ch;}
  flush();return out+'&#8203;';}
 function syncHl(ta,hl){hl.innerHTML=hlRender(ta.value);}
+function normalizeIcons(ta){const v=ta.value;if(!/[\uE000-\uF8FF]/.test(v))return;
+ const sel=ta.selectionStart;let added=0;
+ ta.value=v.replace(/[\uE000-\uF8FF]/g,(ch,idx)=>{if(idx<sel)added+=5;return uniEsc(ch);});
+ const p=Math.min(sel+added,ta.value.length);ta.setSelectionRange(p,p);}
 function insertAtCursor(ta,ins){const s=ta.selectionStart??ta.value.length,e=ta.selectionEnd??s;
  ta.value=ta.value.slice(0,s)+ins+ta.value.slice(e);const p=s+ins.length;ta.focus();ta.setSelectionRange(p,p);
  ta.dispatchEvent(new Event('input',{bubbles:true}));}
@@ -630,7 +624,7 @@ function insertAtCursor(ta,ins){const s=ta.selectionStart??ta.value.length,e=ta.
 /* ---------- попапы ---------- */
 const cpick=$('#cpick'),spick=$('#spick'),rpop=$('#rpop');
 let cpTarget=null,spTarget=null,cpAnchor=null,spAnchor=null;
-const FMT=[['l','Ж','font-weight:800','Жирный'],['o','К','font-style:italic','Курсив'],['n','П','text-decoration:underline','Подчёркнутый'],['m','З','text-decoration:line-through','Зачёркнутый'],['k','?','opacity:.7','Обфускация']];
+const FMT=[['l','Ж','font-weight:800','Жирный'],['o','К','font-style:italic','Курсив'],['k','?','opacity:.7','Обфускация']];
 cpick.innerHTML=`<div class="cp-title">Цвета Bedrock</div><div class="cp-grid">`+
  Object.keys(MC).map(c=>`<button class="cp-item" data-c="${c}" title="${MC_NAME[c]} (§${c})"><span class="cp-sw" style="--c:${MC[c]}"></span>${MC_NAME[c]}<small>§${c}</small></button>`).join('')+
  `</div><div class="cp-sub">Форматирование</div><div class="cp-fmt">`+
@@ -641,7 +635,8 @@ function renderSpick(){
    const cp=ch.codePointAt(0).toString(16).toUpperCase();
    const tile=(sheetReady&&ch.codePointAt(0)>=0xE500&&ch.codePointAt(0)<=0xE5FF)?spriteHtml(ch,22):`<span class="gchar">${esc(ch)}</span>`;
    return`<button class="sp-item" data-g="${esc(ch)}" title="U+${cp}">${tile}<small>${cp}</small></button>`;}).join('')+`</div>`
-  :`<div class="sp-empty">В файле не найдено иконок.</div>`);}
+  :`<div class="sp-empty">В файле не найдено иконок.</div>`)+
+  `<div class="sp-hint">В редактор вставляется unicode (<b>\\uE5xx</b>), в предпросмотре и в файле — сама иконка.</div>`;}
 function openPop(pop,btn){pop.classList.add('show');
  const r=btn.getBoundingClientRect();const w=pop.offsetWidth,h=pop.offsetHeight;
  let left=Math.min(Math.max(8,r.left),window.innerWidth-w-8);
@@ -652,7 +647,7 @@ cpick.addEventListener('pointerdown',e=>e.preventDefault());
 cpick.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b||!cpTarget)return;
  const ta=document.getElementById(cpTarget);if(ta)insertAtCursor(ta,'§'+b.dataset.c);closePops();});
 spick.addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b||!spTarget)return;
- const ta=document.getElementById(spTarget);if(ta)insertAtCursor(ta,b.dataset.g);closePops();});
+ const ta=document.getElementById(spTarget);if(ta)insertAtCursor(ta,uniEsc(b.dataset.g));closePops();});
 document.addEventListener('pointerdown',e=>{
  if(!e.target.closest('#cpick')&&!e.target.closest('#spick')&&!e.target.closest('#rpop')&&
     !e.target.closest('[data-color]')&&!e.target.closest('[data-sticker]')&&!e.target.closest('#btnRange'))closePops();});
@@ -685,19 +680,19 @@ $('#rApply').addEventListener('click',()=>{
 $('#rClear').addEventListener('click',()=>{state.range=null;$('#rFrom').value='';$('#rTo').value='';syncRangeBtn();renderTable();closePops();});
 
 /* ---------- Bedrock-рендер ---------- */
-function mcParse(raw){let color=null,bold=false,italic=false,under=false,strike=false,obf=false;
+function mcParse(raw){let color=null,bold=false,italic=false,obf=false;
  const lines=[[]];
  const push=ch=>{const arr=lines[lines.length-1],last=arr[arr.length-1];
-  if(last&&last.color===color&&last.bold===bold&&last.italic===italic&&last.under===under&&last.strike===strike&&last.obf===obf)last.text+=ch;
-  else arr.push({text:ch,color,bold,italic,under,strike,obf});};
+  if(last&&last.color===color&&last.bold===bold&&last.italic===italic&&last.obf===obf)last.text+=ch;
+  else arr.push({text:ch,color,bold,italic,obf});};
  for(let i=0;i<raw.length;i++){const ch=raw[i];
   if(ch==='\\'&&raw[i+1]==='n'){lines.push([]);i++;continue;}
   if(ch==='\n'){lines.push([]);continue;}
   if(ch==='§'&&i+1<raw.length){const c=raw[i+1].toLowerCase();
    if(MC[c]){color=MC[c];i++;continue;}
    if(STYLE.includes(c)){
-    if(c==='r'){color=null;bold=italic=under=strike=obf=false;}
-    else if(c==='k')obf=true;else if(c==='l')bold=true;else if(c==='m')strike=true;else if(c==='n')under=true;else if(c==='o')italic=true;
+    if(c==='r'){color=null;bold=italic=obf=false;}
+    else if(c==='k')obf=true;else if(c==='l')bold=true;else if(c==='o')italic=true;
     i++;continue;}}
   push(ch);}
  return lines;}
@@ -709,8 +704,6 @@ function mcBuild(lines){return`<div class="mc-text">`+lines.map(segs=>`<div clas
   if(s.bold)sh.push(`3px 2px 0 ${shade(base)}`);
   st.push('text-shadow:'+sh.join(','));
   if(s.italic)st.push('font-style:italic');
-  const d=[];if(s.under)d.push('underline');if(s.strike)d.push('line-through');
-  if(d.length)st.push('text-decoration:'+d.join(' '));
   return`<span${s.obf?` class="obf" data-n="${s.text.length}"`:''} style="${st.join(';')}">${esc(s.text)}</span>`;
  }).join('')||'&#8203;')+`</div>`).join('')+`</div>`;}
 function mountMC(el,raw){if(raw==null||raw===''){el.innerHTML=`<div class="pv-missing">${icon('alert',14)}текст отсутствует</div>`;return{destroy(){}};}
@@ -722,9 +715,9 @@ function mountMC(el,raw){if(raw==null||raw===''){el.innerHTML=`<div class="pv-mi
 /* ---------- дравер ---------- */
 let drawerKey=null,drawerPv=null,drawerFocus=null;
 const dEdit=$('#dEdit'),dHl=$('#dHl');
-const norm=v=>v.replace(/\r?\n/g,'\\n').replace(/\s+$/,'');
+const norm=v=>escToRaw(v.replace(/\r?\n/g,'\\n').replace(/\s+$/,''));
 function drawerDirty(){return drawerKey!=null&&norm(dEdit.value)!==(rows.get(drawerKey)?.pt??'');}
-function drawerSyncValues(){const r=rows.get(drawerKey);if(!r)return;dEdit.value=r.pt??'';syncHl(dEdit,dHl);drawerPreview();drawerMeta();}
+function drawerSyncValues(){const r=rows.get(drawerKey);if(!r)return;dEdit.value=rawToEsc(r.pt??'');syncHl(dEdit,dHl);drawerPreview();drawerMeta();}
 function drawerMeta(){const r=rows.get(drawerKey);if(!r)return;
  $('#dBadge').innerHTML=`<span class="badge line">строка ${r.line}</span><span class="badge ${r.pt!=null?'done':'missing'}">${r.pt!=null?'Переведено':'Текст отсутствует'}</span>`;
  $('#dCount').textContent=`${norm(dEdit.value).length} символов`;
@@ -744,7 +737,7 @@ function openDrawer(key){const r=rows.get(key);if(!r)return;
  drawerKey=key;drawerFocus=document.activeElement;
  $('#dKey').innerHTML=`<span class="k">${esc(r.key)}</span><span class="eq">=</span>`;
  const dEn=$('#dEn');dEn.innerHTML=enHtml(r);dEn.classList.toggle('flagged',!!r.flag);
- dEdit.value=r.pt??'';syncHl(dEdit,dHl);
+ dEdit.value=rawToEsc(r.pt??'');syncHl(dEdit,dHl);
  if(drawerPv){drawerPv.destroy();drawerPv=null;}drawerPreview();drawerMeta();
  $('#scrim').classList.add('show');$('#drawer').classList.add('show');}
 function commitDrawerIfDirty(){if(drawerKey!=null&&drawerDirty()){let v=norm(dEdit.value);if(v==='')v=null;doOp(makeSetOp(drawerKey,v));}}
@@ -755,7 +748,7 @@ function closeDrawer(save=true){if(drawerKey==null)return;
  if(drawerFocus&&drawerFocus.focus)drawerFocus.focus();}
 function drawerNav(dir){const arr=visibleRows();const idx=arr.findIndex(x=>x.key===drawerKey);const nx=arr[idx+dir];if(!nx)return;
  commitDrawerIfDirty();openDrawer(nx.key);}
-dEdit.addEventListener('input',()=>{syncHl(dEdit,dHl);drawerPreview();});
+dEdit.addEventListener('input',()=>{normalizeIcons(dEdit);syncHl(dEdit,dHl);drawerPreview();});
 dEdit.addEventListener('keydown',e=>{
  if(e.key==='Enter'&&e.shiftKey){e.preventDefault();insertAtCursor(dEdit,'\\n');}
  else if(e.key==='Escape'){e.stopPropagation();closeDrawer(true);}});
@@ -921,7 +914,16 @@ $('#loadBtn').addEventListener('click',async()=>{
  try{const res=await fetch('en_us.lang');if(!res.ok)throw 0;build(await res.text());}
  catch(e){$('#loadMsg').textContent='Файл en_us.lang не найден рядом с index.html (или страница открыта как file://). Выберите его вручную:';}
 })();
-window.addEventListener('beforeunload',persistNow);
+
+/* ---------- предупреждение при обновлении страницы ---------- */
+window.addEventListener('beforeunload',e=>{
+ persistNow();
+ if(resetting||!loaded)return;
+ const hasWork=drawerDirty()||[...rows.values()].some(r=>r.pt!=null);
+ if(!hasWork)return;
+ const msg='С некоторым шансом изменение могут не сохраниться, вы точно хотите обновить страницу?';
+ e.preventDefault();e.returnValue=msg;return msg;
+});
 })();
 </script>
 </body>
