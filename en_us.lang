@@ -1,5 +1,5 @@
 pack.description=v2.2_1.14 §7|§r By Milka901\n§7This texture pack adds a guide to the pause menu. Use it to explore all the Easter eggs in §eActions&Stuff§7.
-pack.subpacks_name1=Old menu button    ## test
+pack.subpacks_name1=Old menu button    ## test1
 pack.subpacks_name2=New menu button [Default]    ## test2 /*\
 pack.subpacks_desc1=Old menu button.§7 Replaces the How to Play button with the guide. May take longer to load, cause crashes, and conflict with other packs (such as Deesse UI).
 pack.subpacks_desc2=New menu button.§7 Adds a button in the top-left corner. Tab textures load gradually for better performance.
