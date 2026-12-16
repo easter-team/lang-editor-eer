@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -87,7 +87,7 @@ body.ready #loadPanel{display:none}
 #rpop.show{display:block}
 .r-title{font:700 10px var(--sans);color:var(--dim);text-transform:uppercase;letter-spacing:.7px;margin-bottom:8px}
 .r-row{display:flex;align-items:center;gap:7px;margin-bottom:9px}
-.r-row label{font:600 11px var(--sans);color:var(--muted);width:26px}
+.r-row label{font:600 11px var(--sans);color:var(--muted);width:38px}
 .r-row input{width:100%;background:#0c100e;border:1px solid var(--line2);border-radius:7px;padding:6px 8px;font:600 12px var(--mono);color:var(--ink)}
 .r-row input:focus{border-color:var(--green2)}
 .r-btns{display:flex;gap:6px}
@@ -282,69 +282,69 @@ kbd{font:700 10px var(--mono);border:1px solid var(--line2);border-bottom-width:
 
 <header class="nav">
   <div class="nav-in">
-    <div class="logo-mark" id="logoMark" title="Удерживайте — полный сброс и перезагрузка">§</div>
-    <button class="btn on" id="btnKeys" aria-pressed="true" title="Показать / скрыть языковые ключи (K)">
+    <div class="logo-mark" id="logoMark" title="Hold — full reset &amp; reload">§</div>
+    <button class="btn on" id="btnKeys" aria-pressed="true" title="Show / hide language keys (K)">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>
-      <span class="btn-lbl">Ключи</span><span class="kstate" id="kstate">ВКЛ</span>
+      <span class="btn-lbl">Keys</span><span class="kstate" id="kstate">ON</span>
     </button>
     <div class="search" id="searchBox">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg>
-      <input id="q" type="text" placeholder="Поиск по ключам и строкам…  ( / )" autocomplete="off" spellcheck="false">
-      <button id="qClear" title="Очистить"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <input id="q" type="text" placeholder="Search keys and strings…  ( / )" autocomplete="off" spellcheck="false">
+      <button id="qClear" title="Clear"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
-    <button class="btn icon" id="btnUndo" disabled title="Отменить (Ctrl+Z)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
-    <button class="btn icon" id="btnRedo" disabled title="Вернуть (Ctrl+Shift+Z)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
-    <button class="btn" id="btnImport" disabled title="Добавить частично готовый pt_BR (подстановка по ключам)">
+    <button class="btn icon" id="btnUndo" disabled title="Undo (Ctrl+Z)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
+    <button class="btn icon" id="btnRedo" disabled title="Redo (Ctrl+Shift+Z)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
+    <button class="btn" id="btnImport" disabled title="Import a partially done pt_BR (matched by key)">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M7 8l5-5 5 5"/><path d="M5 21h14"/></svg>
-      <span class="btn-lbl">Импорт pt_BR</span>
+      <span class="btn-lbl">Import pt_BR</span>
     </button>
     <input type="file" id="importPt" accept=".lang,text/plain" hidden>
-    <button class="btn primary" id="btnExport" disabled title="Скачать pt_br.lang (Ctrl+S)">
+    <button class="btn primary" id="btnExport" disabled title="Download pt_br.lang (Ctrl+S)">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>
-      <span class="btn-lbl">Скачать pt_br.lang</span>
+      <span class="btn-lbl">Download pt_br.lang</span>
     </button>
   </div>
 </header>
 
 <section id="loadPanel">
-  <div id="loadMsg">Поиск en_us.lang рядом с index.html…</div>
+  <div id="loadMsg">Looking for en_us.lang next to index.html…</div>
   <div class="load-row"><label>en_us.lang</label><input type="file" id="fileEn" accept=".lang,text/plain"></div>
-  <button class="btn primary" id="loadBtn">Загрузить</button>
+  <button class="btn primary" id="loadBtn">Load</button>
   <div id="loadErr"></div>
-  <div class="load-hint">Через локальный сервер файл подхватывается автоматически. При открытии как file:// выберите его вручную. Все строки берутся только из en_us.lang. Иконки берутся из glyph_E5.png в бандле.</div>
+  <div class="load-hint">Over a local server the file is picked up automatically (always re-read fresh, never cached). Opened as file://, select it manually. All strings come only from en_us.lang. Icons come from glyph_E5.png in the bundle.</div>
 </section>
 
 <div id="app">
 <main>
   <div class="rangebar">
-    <button class="btn sm" id="btnRange" title="Показать строки с номера по номер">
+    <button class="btn sm" id="btnRange" title="Show lines from № to №">
       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h7"/></svg>
-      <span id="rangeLbl">Диапазон строк</span>
+      <span id="rangeLbl">Line range</span>
     </button>
     <span id="rangeInfo"></span>
   </div>
   <section class="table-wrap">
     <div class="thead">
       <div class="th-ln">№</div>
-      <div class="th"><div class="th-name">en_US <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><div class="th-sub">Английский</div></div>
-      <div class="th pt"><div class="th-name">pt_BR <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"/></svg><span class="th-badge">правка</span></div><div class="th-sub">Бразильский</div></div>
-      <div class="th-actions">строка</div>
+      <div class="th"><div class="th-name">en_US <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><div class="th-sub">English</div></div>
+      <div class="th pt"><div class="th-name">pt_BR <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"/></svg><span class="th-badge">edit</span></div><div class="th-sub">Brazilian</div></div>
+      <div class="th-actions">row</div>
     </div>
     <div id="rows"></div>
     <div id="empty">
-      <div class="empty-t">Ничего не найдено</div>
-      <div class="empty-x" id="emptyText">Попробуйте изменить запрос или диапазон.</div>
-      <button class="btn" id="btnResetFilters">Сбросить поиск и диапазон</button>
+      <div class="empty-t">Nothing found</div>
+      <div class="empty-x" id="emptyText">Try changing the search or range.</div>
+      <button class="btn" id="btnResetFilters">Reset search &amp; range</button>
     </div>
   </section>
 </main>
 <footer>
-  <div class="files"><code>en_us.lang</code> → <code>pt_br.lang</code> · редактируется pt_BR · <span id="saveState"></span></div>
+  <div class="files"><code>en_us.lang</code> → <code>pt_br.lang</code> · editing pt_BR · <span id="saveState"></span></div>
   <div class="hints">
-    <span><kbd>/</kbd> поиск</span><span><kbd>K</kbd> ключи</span>
-    <span><kbd>Ctrl+Z</kbd> отмена</span><span><kbd>Ctrl+Shift+Z</kbd> возврат</span><span><kbd>Ctrl+S</kbd> экспорт</span>
-    <span>§ удержать — полный сброс</span>
-    <button id="btnResetAll">Сбросить перевод</button>
+    <span><kbd>/</kbd> search</span><span><kbd>K</kbd> keys</span>
+    <span><kbd>Ctrl+Z</kbd> undo</span><span><kbd>Ctrl+Shift+Z</kbd> redo</span><span><kbd>Ctrl+S</kbd> export</span>
+    <span>hold § — full reset</span>
+    <button id="btnResetAll">Reset translation</button>
   </div>
 </footer>
 </div>
@@ -354,39 +354,39 @@ kbd{font:700 10px var(--mono);border:1px solid var(--line2);border-bottom-width:
   <div class="d-head">
     <div class="d-key"><span id="dKey"></span><div class="d-badges" id="dBadge"></div></div>
     <div class="d-nav">
-      <button class="btn icon sm" id="dPrev" title="Предыдущая"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
-      <button class="btn icon sm" id="dNext" title="Следующая"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
-      <button class="btn icon sm" id="dClose" title="Закрыть (Esc — сохранить)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <button class="btn icon sm" id="dPrev" title="Previous"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <button class="btn icon sm" id="dNext" title="Next"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+      <button class="btn icon sm" id="dClose" title="Close (Esc — save)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
   </div>
   <div class="d-body">
     <div class="d-block">
-      <div class="d-lbl"><b>en_US</b><small>Английский · оригинал</small><button class="copybtn" id="dCopyEn" title="Скопировать английский текст"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>коп.</button></div>
+      <div class="d-lbl"><b>en_US</b><small>English · source</small><button class="copybtn" id="dCopyEn" title="Copy English text"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>copy</button></div>
       <div class="d-val" id="dEn"></div>
     </div>
     <div class="d-block">
-      <div class="d-lbl"><b style="color:var(--green3)">pt_BR</b><small>Бразильский · редактирование</small></div>
+      <div class="d-lbl"><b style="color:var(--green3)">pt_BR</b><small>Brazilian · editing</small></div>
       <div class="ed-bar">
-        <button class="ed-tool" id="dColor" data-color="dEdit" title="Цвет и форматирование Bedrock"><span class="swmini"></span>Цвет / формат</button>
-        <button class="ed-tool" id="dSticker" data-sticker="dEdit" title="Вставить иконку из файла" style="display:none">Иконки</button>
-        <button class="ed-tool" data-ins="\n" data-target="dEdit" title="Вставить перенос строки">⏎ \n</button>
+        <button class="ed-tool" id="dColor" data-color="dEdit" title="Bedrock color &amp; formatting"><span class="swmini"></span>Color / format</button>
+        <button class="ed-tool" id="dSticker" data-sticker="dEdit" title="Insert an icon from the file" style="display:none">Icons</button>
+        <button class="ed-tool" data-ins="\n" data-target="dEdit" title="Insert line break">⏎ \n</button>
       </div>
       <div class="rt" id="dRt"><div class="rt-hl" id="dHl"></div><textarea class="rt-ta" id="dEdit" spellcheck="false" autocomplete="off"></textarea></div>
       <div class="d-count" id="dCount"></div>
     </div>
-    <div class="d-pv-lbl">Предпросмотр Bedrock<button id="dExpand" title="Большое превью"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button></div>
+    <div class="d-pv-lbl">Bedrock preview<button id="dExpand" title="Large preview"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button></div>
     <div class="mc-stage" id="dPreview"></div>
     <div class="d-note" id="dNote"></div>
   </div>
   <div class="d-foot">
-    <button class="btn primary" id="dSave">Сохранить</button><span id="dDirty" title="Есть несохранённые правки"></span>
-    <button class="btn danger" id="dClear">Очистить</button>
+    <button class="btn primary" id="dSave">Save</button><span id="dDirty" title="Unsaved changes"></span>
+    <button class="btn danger" id="dClear">Clear</button>
   </div>
 </aside>
 
 <div class="modal" id="pvModal" role="dialog" aria-modal="true">
   <div class="m-card">
-    <div class="m-head"><div class="m-title" id="pvKey"></div><button class="m-x" id="pvClose"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="m-head"><div class="m-title" id="pvKey"></div><button class="m-x" id="pvClose" title="Close"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <div class="m-body">
       <div class="pv-tabs" id="pvTabs"></div>
       <div class="mc-stage" id="pvStage"></div>
@@ -399,19 +399,19 @@ kbd{font:700 10px var(--mono);border:1px solid var(--line2);border-bottom-width:
   <div class="m-card w440">
     <div class="m-head"><div class="m-title"><span class="plain" id="cfTitle"></span></div></div>
     <div class="m-body"><p class="cf-text" id="cfText"></p></div>
-    <div class="m-foot"><button class="btn danger" id="cfYes">Подтвердить</button><button class="btn" id="cfNo">Отмена</button></div>
+    <div class="m-foot"><button class="btn danger" id="cfYes">Confirm</button><button class="btn" id="cfNo">Cancel</button></div>
   </div>
 </div>
 
-<div id="cpick" role="dialog" aria-label="Цвет и форматирование Bedrock"></div>
-<div id="spick" role="dialog" aria-label="Иконки"></div>
-<div id="rpop" role="dialog" aria-label="Диапазон строк">
-  <div class="r-title">Показать строки</div>
-  <div class="r-row"><label>от</label><input type="number" id="rFrom" min="1" placeholder="1"></div>
-  <div class="r-row"><label>до</label><input type="number" id="rTo" min="1" placeholder="∞"></div>
-  <div class="r-btns"><button class="btn primary sm" id="rApply">Показать</button><button class="btn sm" id="rClear">Сброс</button></div>
+<div id="cpick" role="dialog" aria-label="Bedrock color &amp; formatting"></div>
+<div id="spick" role="dialog" aria-label="Icons"></div>
+<div id="rpop" role="dialog" aria-label="Line range">
+  <div class="r-title">Show lines</div>
+  <div class="r-row"><label>from</label><input type="number" id="rFrom" min="1" placeholder="1"></div>
+  <div class="r-row"><label>to</label><input type="number" id="rTo" min="1" placeholder="∞"></div>
+  <div class="r-btns"><button class="btn primary sm" id="rApply">Show</button><button class="btn sm" id="rClear">Reset</button></div>
 </div>
-<div id="exitWarn">Вы покидаете страницу. Нажмите «Назад» ещё раз, чтобы выйти.</div>
+<div id="exitWarn">You are leaving the page. Press Back again to exit.</div>
 <div id="toasts" aria-live="polite"></div>
 
 <script>
@@ -431,15 +431,15 @@ function hash(str){let h=5381;for(let i=0;i<str.length;i++)h=((h<<5)+h+str.charC
 function copyText(t){if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(t);
  return new Promise(res=>{const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();res();});}
 
-/* иконки: в редакторе — \uXXXX, в значении/превью/файле — сам символ */
+/* icons: \uXXXX in the editor, the real character in the value / preview / file */
 const PUA=/[\uE000-\uF8FF]/g, UNI=/\\u([0-9a-fA-F]{4})/g;
 const uniEsc=ch=>'\\u'+ch.codePointAt(0).toString(16).toUpperCase().padStart(4,'0');
 function rawToEsc(s){return String(s).replace(PUA,uniEsc);}
 function escToRaw(s){return String(s).replace(UNI,(m,h)=>{const cp=parseInt(h,16);return cp>=0xE000&&cp<=0xF8FF?String.fromCharCode(cp):m;});}
 
 const MC={'0':'#000000','1':'#0000AA','2':'#00AA00','3':'#00AAAA','4':'#AA0000','5':'#AA00AA','6':'#FFAA00','7':'#AAAAAA','8':'#555555','9':'#5555FF','a':'#55FF55','b':'#55FFFF','c':'#FF5555','d':'#FF55FF','e':'#FFFF55','f':'#FFFFFF','g':'#DDD605'};
-const MC_NAME={'0':'Чёрный','1':'Тёмно-синий','2':'Тёмно-зелёный','3':'Бирюзовый','4':'Тёмно-красный','5':'Пурпурный','6':'Золотой','7':'Серый','8':'Тёмно-серый','9':'Синий','a':'Зелёный','b':'Голубой','c':'Красный','d':'Розовый','e':'Жёлтый','f':'Белый','g':'Minecoin','r':'Сброс'};
-const STYLE='klor'; /* Bedrock: только §k §l §o §r */
+const MC_NAME={'0':'Black','1':'Dark Blue','2':'Dark Green','3':'Dark Aqua','4':'Dark Red','5':'Dark Purple','6':'Gold','7':'Gray','8':'Dark Gray','9':'Blue','a':'Green','b':'Aqua','c':'Red','d':'Light Purple','e':'Yellow','f':'White','g':'Minecoin','r':'Reset'};
+const STYLE='klor'; /* Bedrock: only §k §l §o §r */
 function codeDisplay(c){c=c.toLowerCase();if(MC[c])return lighten(MC[c]);if(c==='k')return'#d4c0f0';if(c==='r')return'#93a697';return'#f0a832';}
 const IC={
 eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
@@ -450,15 +450,15 @@ info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.5"/>',
 pencil:'<path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"/>'};
 const icon=(n,s=14)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[n]}</svg>`;
 
-/* ---------- состояние ---------- */
+/* ---------- state ---------- */
 const rows=new Map();let order=[];let sourceHash='',lastEnText=null,loaded=false,resetting=false;
 const state={query:'',keysOn:true,range:null};
 let stickers=[];
 const SHEET_URL='glyph_E5.png';let sheetReady=false;
-const LS='langeditor.v8';
+const LS='langeditor.v9';
 const hist={undo:[],redo:[]};
 
-/* ---------- парсинг ---------- */
+/* ---------- parsing ---------- */
 const MARKER=/\/\*\\?/g;
 function parseLang(text){const entries=[];const seen=new Set();let last=null,prev=-2;
  String(text).split(/\r?\n/).forEach((line,idx)=>{
@@ -487,7 +487,7 @@ function parseLang(text){const entries=[];const seen=new Set();let last=null,pre
 function persistNow(){if(!loaded||resetting)return;try{
  const pt={};rows.forEach(r=>{if(r.pt!=null)pt[r.key]=r.pt;});
  localStorage.setItem(LS,JSON.stringify({hash:sourceHash,pt,prefs:{keysOn:state.keysOn}}));
- $('#saveState').innerHTML=icon('check',12)+' сохранено '+new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
+ $('#saveState').innerHTML=icon('check',12)+' saved '+new Date().toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'});
 }catch(e){}}
 const persist=debounce(persistNow,350);
 function applyPersist(){try{const d=JSON.parse(localStorage.getItem(LS)||'null');
@@ -506,7 +506,7 @@ function build(enText){
  $('#btnExport').disabled=false;$('#btnImport').disabled=false;
  syncKeysBtn();renderAll();persistNow();}
 
-/* ---------- иконки ---------- */
+/* ---------- icons ---------- */
 function spriteHtml(ch,tile){const cp=ch.codePointAt(0);
  if(!sheetReady||cp<0xE500||cp>0xE5FF)return esc(ch);
  const idx=cp-0xE500,row=idx>>4,col=idx&15;
@@ -522,7 +522,7 @@ function collectStickers(){const set=new Set();
  $('#dSticker').style.display=stickers.length?'':'none';
  if(spick.classList.contains('show'))renderSpick();}
 
-/* ---------- отображение ---------- */
+/* ---------- display ---------- */
 function tokenHtml(h){return h.replace(/§([0-9a-fgklor])/gi,(m,c)=>{const col=codeDisplay(c);
   return`<span class="tok-code" style="--tc:${col};--tcb:${rgba(MC[c.toLowerCase()]||'#f0a832',0.13)}">§${esc(c)}</span>`;})
  .replace(/\\u([0-9a-fA-F]{4})/g,'<span class="tok-nl">\\u$1</span>')
@@ -531,7 +531,7 @@ function tokenHtml(h){return h.replace(/§([0-9a-fgklor])/gi,(m,c)=>{const col=c
 function markHtml(raw,q){const low=raw.toLowerCase(),ql=q.toLowerCase();let out='',i=0;
  while(true){const j=low.indexOf(ql,i);if(j<0){out+=esc(raw.slice(i));break;}
   out+=esc(raw.slice(i,j))+'<mark>'+esc(raw.slice(j,j+q.length))+'</mark>';i=j+q.length;}return out;}
-const MISSING=`<span class="missing-tag">${icon('alert',12)}текст отсутствует</span>`;
+const MISSING=`<span class="missing-tag">${icon('alert',12)}text missing</span>`;
 function valueHtml(raw){if(raw==null||raw==='')return MISSING;
  const h=state.query?markHtml(raw,state.query):tokenHtml(esc(raw));
  return spriteReplace(h,18);}
@@ -549,19 +549,19 @@ function visibleRows(){let arr=order.map(k=>rows.get(k)).filter(r=>r&&matchQuery
 
 const rowsEl=$('#rows');
 function rowInner(r){const done=r.pt!=null;
- return`<div class="gutter"><span class="ln">${r.line}</span><button class="dot ${done?'done':'missing'}" data-act="drawer" title="${done?'Переведено':'Текст отсутствует'} — открыть"></button></div>
-  <div class="cell en${r.flag?' flagged':''}" data-label="en_US · Английский">${cellHtml(r,'en')}</div>
-  <div class="cell pt" data-label="pt_BR · Бразильский — клик для правки" title="Клик — редактировать">${cellHtml(r,'pt')}</div>
+ return`<div class="gutter"><span class="ln">${r.line}</span><button class="dot ${done?'done':'missing'}" data-act="drawer" title="${done?'Translated':'Text missing'} — open"></button></div>
+  <div class="cell en${r.flag?' flagged':''}" data-label="en_US · English">${cellHtml(r,'en')}</div>
+  <div class="cell pt" data-label="pt_BR · Brazilian — click to edit" title="Click to edit">${cellHtml(r,'pt')}</div>
   <div class="actions">
-   <button class="abtn" data-act="preview" title="Предпросмотр Bedrock (§-коды и \\n)">${icon('eye',15)}</button>
-   <button class="abtn" data-act="rev" title="Очистить перевод" ${r.pt==null?'disabled':''}>${icon('rev',14)}</button>
+   <button class="abtn" data-act="preview" title="Bedrock preview (§ codes and \\n)">${icon('eye',15)}</button>
+   <button class="abtn" data-act="rev" title="Clear translation" ${r.pt==null?'disabled':''}>${icon('rev',14)}</button>
   </div>`;}
 function renderTable(){
  const arr=visibleRows();const frag=[];
  arr.forEach(r=>{frag.push(`<div class="row st-${r.pt!=null?'done':'missing'}" data-key="${esc(r.key)}">${rowInner(r)}</div>`);});
  rowsEl.innerHTML=frag.join('');
  $('#empty').classList.toggle('show',arr.length===0);
- $('#emptyText').textContent=state.query?`По запросу «${state.query}» ничего не найдено.`:(state.range?'В этом диапазоне нет строк.':'Файл не содержит строк.');
+ $('#emptyText').textContent=state.query?`Nothing found for “${state.query}”.`:(state.range?'No lines in this range.':'The file contains no lines.');
  collectStickers();}
 function rowEl(key){return rowsEl.querySelector(`[data-key="${CSS.escape(key)}"]`);}
 function patchRow(key){const r=rows.get(key);const el=rowEl(key);if(!r||!el)return;
@@ -569,25 +569,25 @@ function patchRow(key){const r=rows.get(key);const el=rowEl(key);if(!r||!el)retu
 function flashRow(key){const el=rowEl(key);if(!el)return;el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');}
 function renderAll(){renderTable();refreshUndoBtns();}
 
-/* ---------- история ---------- */
+/* ---------- history ---------- */
 function refreshUndoBtns(){$('#btnUndo').disabled=!hist.undo.length;$('#btnRedo').disabled=!hist.redo.length;
- $('#btnUndo').title=hist.undo.length?('Отменить: '+hist.undo[hist.undo.length-1].label+' (Ctrl+Z)'):'Отменить (Ctrl+Z)';
- $('#btnRedo').title=hist.redo.length?('Вернуть: '+hist.redo[hist.redo.length-1].label+' (Ctrl+Shift+Z)'):'Вернуть (Ctrl+Shift+Z)';}
+ $('#btnUndo').title=hist.undo.length?('Undo: '+hist.undo[hist.undo.length-1].label+' (Ctrl+Z)'):'Undo (Ctrl+Z)';
+ $('#btnRedo').title=hist.redo.length?('Redo: '+hist.redo[hist.redo.length-1].label+' (Ctrl+Shift+Z)'):'Redo (Ctrl+Shift+Z)';}
 function doOp(op){op.redo();hist.undo.push(op);if(hist.undo.length>150)hist.undo.shift();hist.redo.length=0;refreshUndoBtns();persist();}
 function undo(){const op=hist.undo.pop();if(!op)return;op.undo();hist.redo.push(op);refreshUndoBtns();persist();
- toast(`Отменено: ${op.label}`,{type:'info',timeout:2800});}
+ toast(`Undone: ${op.label}`,{type:'info',timeout:2800});}
 function redo(){const op=hist.redo.pop();if(!op)return;op.redo();hist.undo.push(op);refreshUndoBtns();persist();
- toast(`Возвращено: ${op.label}`,{type:'info',timeout:2800});}
+ toast(`Redone: ${op.label}`,{type:'info',timeout:2800});}
 function revertOp(op){if(hist.undo[hist.undo.length-1]===op){undo();return;}
  op.undo();hist.undo.push({label:op.label,undo:op.redo,redo:op.undo});hist.redo.length=0;refreshUndoBtns();persist();
- toast(`Отменено: ${op.label}`,{type:'info',timeout:2800});}
+ toast(`Undone: ${op.label}`,{type:'info',timeout:2800});}
 function applyPt(key,val,patch=true){const r=rows.get(key);if(!r)return;r.pt=val;
  if(patch)patchRow(key);
  if(drawerKey===key&&!drawerDirty())drawerSyncValues();}
-function makeSetOp(key,after){const r=rows.get(key);const before=r.pt;const label=`строка ${r.line} · ${key}`;
+function makeSetOp(key,after){const r=rows.get(key);const before=r.pt;const label=`line ${r.line} · ${key}`;
  return{label,redo(){applyPt(key,after);flashRow(key);},undo(){applyPt(key,before);flashRow(key);}};}
 
-/* ---------- редактор ---------- */
+/* ---------- editor ---------- */
 function hlRender(raw){
  let color=null,bold=false,italic=false;
  let out='',buf='',st=null;
@@ -621,22 +621,22 @@ function insertAtCursor(ta,ins){const s=ta.selectionStart??ta.value.length,e=ta.
  ta.value=ta.value.slice(0,s)+ins+ta.value.slice(e);const p=s+ins.length;ta.focus();ta.setSelectionRange(p,p);
  ta.dispatchEvent(new Event('input',{bubbles:true}));}
 
-/* ---------- попапы ---------- */
+/* ---------- popovers ---------- */
 const cpick=$('#cpick'),spick=$('#spick'),rpop=$('#rpop');
 let cpTarget=null,spTarget=null,cpAnchor=null,spAnchor=null;
-const FMT=[['l','Ж','font-weight:800','Жирный'],['o','К','font-style:italic','Курсив'],['k','?','opacity:.7','Обфускация']];
-cpick.innerHTML=`<div class="cp-title">Цвета Bedrock</div><div class="cp-grid">`+
+const FMT=[['l','B','font-weight:800','Bold'],['o','I','font-style:italic','Italic'],['k','?','opacity:.7','Obfuscated']];
+cpick.innerHTML=`<div class="cp-title">Bedrock colors</div><div class="cp-grid">`+
  Object.keys(MC).map(c=>`<button class="cp-item" data-c="${c}" title="${MC_NAME[c]} (§${c})"><span class="cp-sw" style="--c:${MC[c]}"></span>${MC_NAME[c]}<small>§${c}</small></button>`).join('')+
- `</div><div class="cp-sub">Форматирование</div><div class="cp-fmt">`+
+ `</div><div class="cp-sub">Formatting</div><div class="cp-fmt">`+
  FMT.map(([c,g,sty,name])=>`<button data-c="${c}" title="${name} (§${c})"><span class="g" style="${sty}">${g}</span><small>§${c}</small></button>`).join('')+
- `</div><button class="cp-reset" data-c="r"><span class="cp-sw" style="--c:#f0f0f0"></span>Сброс форматирования<small style="margin-left:auto;color:var(--dim);font:600 9.5px var(--mono)">§r</small></button>`;
+ `</div><button class="cp-reset" data-c="r"><span class="cp-sw" style="--c:#f0f0f0"></span>Reset formatting<small style="margin-left:auto;color:var(--dim);font:600 9.5px var(--mono)">§r</small></button>`;
 function renderSpick(){
- spick.innerHTML=`<div class="cp-title">Иконки из файла</div>`+(stickers.length?`<div class="sp-grid">`+stickers.map(ch=>{
+ spick.innerHTML=`<div class="cp-title">Icons from file</div>`+(stickers.length?`<div class="sp-grid">`+stickers.map(ch=>{
    const cp=ch.codePointAt(0).toString(16).toUpperCase();
    const tile=(sheetReady&&ch.codePointAt(0)>=0xE500&&ch.codePointAt(0)<=0xE5FF)?spriteHtml(ch,22):`<span class="gchar">${esc(ch)}</span>`;
    return`<button class="sp-item" data-g="${esc(ch)}" title="U+${cp}">${tile}<small>${cp}</small></button>`;}).join('')+`</div>`
-  :`<div class="sp-empty">В файле не найдено иконок.</div>`)+
-  `<div class="sp-hint">В редактор вставляется unicode (<b>\\uE5xx</b>), в предпросмотре и в файле — сама иконка.</div>`;}
+  :`<div class="sp-empty">No icons found in the file.</div>`)+
+  `<div class="sp-hint">The editor inserts unicode (<b>\\uE5xx</b>); the preview and the file contain the icon itself.</div>`;}
 function openPop(pop,btn){pop.classList.add('show');
  const r=btn.getBoundingClientRect();const w=pop.offsetWidth,h=pop.offsetHeight;
  let left=Math.min(Math.max(8,r.left),window.innerWidth-w-8);
@@ -662,11 +662,11 @@ document.addEventListener('click',e=>{
   spAnchor=sb;spTarget=sb.dataset.sticker;cpick.classList.remove('show');rpop.classList.remove('show');renderSpick();openPop(spick,sb);return;}
  const ins=e.target.closest('[data-ins]');if(ins){const ta=document.getElementById(ins.dataset.target);if(ta)insertAtCursor(ta,ins.dataset.ins);}});
 
-/* ---------- диапазон строк ---------- */
+/* ---------- line range ---------- */
 function syncRangeBtn(){const b=$('#btnRange');
- if(state.range){b.classList.add('on');$('#rangeLbl').textContent=`Строки ${state.range.from}–${state.range.to===Infinity?'∞':state.range.to}`;
-  $('#rangeInfo').textContent='показан выбранный диапазон';}
- else{b.classList.remove('on');$('#rangeLbl').textContent='Диапазон строк';$('#rangeInfo').textContent='';}}
+ if(state.range){b.classList.add('on');$('#rangeLbl').textContent=`Lines ${state.range.from}–${state.range.to===Infinity?'∞':state.range.to}`;
+  $('#rangeInfo').textContent='showing selected range';}
+ else{b.classList.remove('on');$('#rangeLbl').textContent='Line range';$('#rangeInfo').textContent='';}}
 $('#btnRange').addEventListener('click',e=>{e.stopPropagation();
  if(rpop.classList.contains('show')){closePops();return;}
  cpick.classList.remove('show');spick.classList.remove('show');
@@ -679,7 +679,7 @@ $('#rApply').addEventListener('click',()=>{
  syncRangeBtn();renderTable();closePops();});
 $('#rClear').addEventListener('click',()=>{state.range=null;$('#rFrom').value='';$('#rTo').value='';syncRangeBtn();renderTable();closePops();});
 
-/* ---------- Bedrock-рендер ---------- */
+/* ---------- Bedrock render ---------- */
 function mcParse(raw){let color=null,bold=false,italic=false,obf=false;
  const lines=[[]];
  const push=ch=>{const arr=lines[lines.length-1],last=arr[arr.length-1];
@@ -706,21 +706,21 @@ function mcBuild(lines){return`<div class="mc-text">`+lines.map(segs=>`<div clas
   if(s.italic)st.push('font-style:italic');
   return`<span${s.obf?` class="obf" data-n="${s.text.length}"`:''} style="${st.join(';')}">${esc(s.text)}</span>`;
  }).join('')||'&#8203;')+`</div>`).join('')+`</div>`;}
-function mountMC(el,raw){if(raw==null||raw===''){el.innerHTML=`<div class="pv-missing">${icon('alert',14)}текст отсутствует</div>`;return{destroy(){}};}
+function mountMC(el,raw){if(raw==null||raw===''){el.innerHTML=`<div class="pv-missing">${icon('alert',14)}text missing</div>`;return{destroy(){}};}
  el.innerHTML=spriteReplace(mcBuild(mcParse(raw)),18);
  const obf=[...el.querySelectorAll('.obf')];let timer=null;
  if(obf.length&&!reduced){const spin=()=>obf.forEach(sp=>sp.textContent=randStr(+sp.dataset.n));spin();timer=setInterval(spin,60);}
  return{destroy(){if(timer)clearInterval(timer);el.innerHTML='';}};}
 
-/* ---------- дравер ---------- */
+/* ---------- drawer ---------- */
 let drawerKey=null,drawerPv=null,drawerFocus=null;
 const dEdit=$('#dEdit'),dHl=$('#dHl');
 const norm=v=>escToRaw(v.replace(/\r?\n/g,'\\n').replace(/\s+$/,''));
 function drawerDirty(){return drawerKey!=null&&norm(dEdit.value)!==(rows.get(drawerKey)?.pt??'');}
 function drawerSyncValues(){const r=rows.get(drawerKey);if(!r)return;dEdit.value=rawToEsc(r.pt??'');syncHl(dEdit,dHl);drawerPreview();drawerMeta();}
 function drawerMeta(){const r=rows.get(drawerKey);if(!r)return;
- $('#dBadge').innerHTML=`<span class="badge line">строка ${r.line}</span><span class="badge ${r.pt!=null?'done':'missing'}">${r.pt!=null?'Переведено':'Текст отсутствует'}</span>`;
- $('#dCount').textContent=`${norm(dEdit.value).length} символов`;
+ $('#dBadge').innerHTML=`<span class="badge line">line ${r.line}</span><span class="badge ${r.pt!=null?'done':'missing'}">${r.pt!=null?'Translated':'Text missing'}</span>`;
+ $('#dCount').textContent=`${norm(dEdit.value).length} characters`;
  $('#dDirty').classList.toggle('show',drawerDirty());
  const arr=visibleRows();const idx=arr.findIndex(x=>x.key===drawerKey);
  $('#dPrev').disabled=idx<=0;$('#dNext').disabled=idx<0||idx>=arr.length-1;}
@@ -728,8 +728,8 @@ const drawerPreview=debounce(function(){if(drawerKey==null)return;const r=rows.g
  if(drawerPv){drawerPv.destroy();drawerPv=null;}
  let val=norm(dEdit.value);if(val==='')val=null;
  const stage=$('#dPreview');
- if(val==null){stage.innerHTML=`<div class="pv-missing">${icon('alert',14)}текст отсутствует</div>`+(r.en?`<div class="pv-fb-lbl">en_US · оригинал</div><div id="dFb"></div>`:'');
-  $('#dNote').textContent=r.en?'Перевод пустой — показан английский оригинал.':'';
+ if(val==null){stage.innerHTML=`<div class="pv-missing">${icon('alert',14)}text missing</div>`+(r.en?`<div class="pv-fb-lbl">en_US · source</div><div id="dFb"></div>`:'');
+  $('#dNote').textContent=r.en?'Translation is empty — showing the English source.':'';
   if(r.en)drawerPv=mountMC($('#dFb'),r.en);}
  else{drawerPv=mountMC(stage,val);$('#dNote').textContent='';}
  drawerMeta();},130);
@@ -753,7 +753,7 @@ dEdit.addEventListener('keydown',e=>{
  if(e.key==='Enter'&&e.shiftKey){e.preventDefault();insertAtCursor(dEdit,'\\n');}
  else if(e.key==='Escape'){e.stopPropagation();closeDrawer(true);}});
 
-/* ---------- превью ---------- */
+/* ---------- preview ---------- */
 const layers=[];let pv=null,pvInst=[];
 function layerOpen(id,focusSel){const m=$(id);m.classList.add('show');layers.push({id,prev:document.activeElement});
  const f=m.querySelector(focusSel||'.m-x');if(f)f.focus();}
@@ -765,16 +765,16 @@ function renderPreview(){if(!pv)return;const r=rows.get(pv.key);if(!r)return;pvD
  $('#pvTabs').innerHTML=[['en','en_US'],['pt','pt_BR']].map(([c,l])=>
   `<button class="pv-tab${pv.col===c?' on':''}" data-col="${c}">${l}${(r[c]==null||r[c]==='')?'<span class="mdot"></span>':''}</button>`).join('');
  const stage=$('#pvStage');const raw=r[pv.col];
- if(raw==null||raw===''){stage.innerHTML=`<div class="pv-missing">${icon('alert',14)}текст отсутствует</div>`+(pv.col!=='en'&&r.en?`<div class="pv-fb-lbl">en_US · оригинал</div><div id="pvFb"></div>`:'');
+ if(raw==null||raw===''){stage.innerHTML=`<div class="pv-missing">${icon('alert',14)}text missing</div>`+(pv.col!=='en'&&r.en?`<div class="pv-fb-lbl">en_US · source</div><div id="pvFb"></div>`:'');
   if(pv.col!=='en'&&r.en)pvInst.push(mountMC($('#pvFb'),r.en));}
  else pvInst.push(mountMC(stage,raw));
- $('#pvStats').textContent=`${(raw??'').length} символов`;}
+ $('#pvStats').textContent=`${(raw??'').length} characters`;}
 function openPreview(key,col){const r=rows.get(key);if(!r)return;
  pv={key,col:col||(r.pt!=null?'pt':'en')};
  renderPreview();layerOpen('#pvModal','#pvClose');}
 function closePreview(){pvDestroy();pv=null;layerClose('#pvModal');}
 
-/* ---------- тосты ---------- */
+/* ---------- toasts ---------- */
 function toast(msg,{type='ok',sub='',action,onAction,timeout=4200}={}){
  const box=$('#toasts');while(box.children.length>=4)box.firstChild.remove();
  const t=document.createElement('div');t.className='toast '+type;
@@ -788,14 +788,14 @@ function toast(msg,{type='ok',sub='',action,onAction,timeout=4200}={}){
  t.querySelector('.tclose').addEventListener('click',()=>{clearTimeout(timer);kill();});
  if(action)t.querySelector('.ta').addEventListener('click',()=>{clearTimeout(timer);kill();onAction&&onAction();});}
 
-/* ---------- экспорт / импорт / сброс ---------- */
+/* ---------- export / import / reset ---------- */
 function exportFull(){if(!loaded)return;commitDrawerIfDirty();
  const lines=[];let n=0;
  order.forEach(k=>{const r=rows.get(k);if(!r)return;if(r.pt!=null){lines.push(r.key+'='+r.pt);n++;}});
  const blob=new Blob([lines.join('\n')+'\n'],{type:'text/plain;charset=utf-8'});
  const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='pt_br.lang';
  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
- toast('pt_br.lang сохранён',{sub:n+' строк'});}
+ toast('pt_br.lang saved',{sub:n+' lines'});}
 $('#btnImport').addEventListener('click',()=>$('#importPt').click());
 $('#importPt').addEventListener('change',async e=>{
  const f=e.target.files[0];e.target.value='';if(!f||!loaded)return;
@@ -804,30 +804,30 @@ $('#importPt').addEventListener('change',async e=>{
  entries.forEach(en=>{const r=rows.get(en.key);
   if(!r){unknown++;return;}
   if(en.value!==''&&en.value!==r.pt)ops.push({key:en.key,before:r.pt,after:en.value});});
- if(!ops.length){toast('Новых строк не найдено',{type:'info',sub:unknown?'ключи не совпали с en_US':''});return;}
- const op={label:`импорт ${ops.length} строк`,
+ if(!ops.length){toast('No new lines found',{type:'info',sub:unknown?'keys did not match en_US':''});return;}
+ const op={label:`import ${ops.length} lines`,
   redo(){ops.forEach(o=>applyPt(o.key,o.after,false));renderAll();},
   undo(){ops.forEach(o=>applyPt(o.key,o.before,false));renderAll();}};
  doOp(op);
- toast(`Импортировано строк: ${ops.length}`,{sub:unknown?`пропущено (нет в en_US): ${unknown}`:'подстановка по ключам',action:'Отменить',onAction:()=>revertOp(op)});});
+ toast(`Imported lines: ${ops.length}`,{sub:unknown?`skipped (not in en_US): ${unknown}`:'matched by key',action:'Undo',onAction:()=>revertOp(op)});});
 let cfCb=null;
 function confirmBox(title,text,cb){$('#cfTitle').textContent=title;$('#cfText').textContent=text;cfCb=cb;layerOpen('#cfModal','#cfNo');}
 function resetAll(){const snap=new Map();rows.forEach(r=>snap.set(r.key,r.pt));
- const op={label:'сброс перевода',
+ const op={label:'translation reset',
   redo(){rows.forEach(r=>r.pt=null);if(drawerKey)closeDrawer(false);renderAll();},
   undo(){snap.forEach((v,k)=>{const r=rows.get(k);if(r)r.pt=v;});renderAll();}};
- doOp(op);toast('Перевод сброшен',{type:'warn',action:'Отменить',onAction:()=>revertOp(op)});}
+ doOp(op);toast('Translation reset',{type:'warn',action:'Undo',onAction:()=>revertOp(op)});}
 function fullReset(){resetting=true;try{localStorage.removeItem(LS);}catch(e){}location.reload();}
 
-/* ---------- длинное нажатие на § ---------- */
+/* ---------- long-press on § ---------- */
 const logo=$('#logoMark');let holdTimer=null;
 logo.addEventListener('pointerdown',e=>{e.preventDefault();logo.classList.add('holding');
  holdTimer=setTimeout(()=>{logo.classList.remove('holding');
-  confirmBox('Полный сброс?','Все правки и сохранённые данные будут удалены, страница перезагрузится.',fullReset);},700);});
+  confirmBox('Full reset?','All edits and saved data will be removed and the page will reload.',fullReset);},700);});
 ['pointerup','pointerleave','pointercancel'].forEach(ev=>logo.addEventListener(ev,()=>{clearTimeout(holdTimer);logo.classList.remove('holding');}));
 logo.addEventListener('contextmenu',e=>e.preventDefault());
 
-/* ---------- события таблицы ---------- */
+/* ---------- table events ---------- */
 rowsEl.addEventListener('click',e=>{
  const actBtn=e.target.closest('[data-act]');const rowElm=e.target.closest('.row');if(!rowElm)return;
  const key=rowElm.dataset.key;const r=rows.get(key);if(!r)return;
@@ -835,12 +835,12 @@ rowsEl.addEventListener('click',e=>{
   if(act==='preview')openPreview(key);
   else if(act==='drawer')openDrawer(key);
   else if(act==='rev'&&r.pt!=null){const op=makeSetOp(key,null);doOp(op);
-   toast(`Очищена строка ${r.line}`,{type:'info',timeout:2800,action:'Отменить',onAction:()=>revertOp(op)});}
+   toast(`Cleared line ${r.line}`,{type:'info',timeout:2800,action:'Undo',onAction:()=>revertOp(op)});}
   return;}
  if(e.target.closest('.cell.pt')){openDrawer(key);return;}
  if(e.target.closest('.cell')&&window.getSelection().isCollapsed)openDrawer(key);});
 
-/* ---------- события UI ---------- */
+/* ---------- UI events ---------- */
 const doSearch=debounce(()=>{state.query=$('#q').value.trim();renderTable();},110);
 $('#q').addEventListener('input',()=>{$('#searchBox').classList.toggle('has',!!$('#q').value);doSearch();});
 $('#q').addEventListener('keydown',e=>{if(e.key==='Escape'){$('#q').value='';state.query='';$('#searchBox').classList.remove('has');renderTable();e.target.blur();e.stopPropagation();}
@@ -848,7 +848,7 @@ $('#q').addEventListener('keydown',e=>{if(e.key==='Escape'){$('#q').value='';sta
 $('#qClear').addEventListener('click',()=>{$('#q').value='';state.query='';$('#searchBox').classList.remove('has');renderTable();$('#q').focus();});
 $('#btnResetFilters').addEventListener('click',()=>{state.query='';state.range=null;$('#q').value='';$('#searchBox').classList.remove('has');syncRangeBtn();renderTable();});
 function syncKeysBtn(){const b=$('#btnKeys');b.classList.toggle('on',state.keysOn);b.setAttribute('aria-pressed',state.keysOn);
- $('#kstate').textContent=state.keysOn?'ВКЛ':'ВЫКЛ';}
+ $('#kstate').textContent=state.keysOn?'ON':'OFF';}
 function setKeys(on){state.keysOn=on;syncKeysBtn();renderTable();persist();}
 $('#btnKeys').addEventListener('click',()=>setKeys(!state.keysOn));
 $('#btnUndo').addEventListener('click',undo);
@@ -860,11 +860,11 @@ $('#dPrev').addEventListener('click',()=>drawerNav(-1));
 $('#dNext').addEventListener('click',()=>drawerNav(1));
 $('#dSave').addEventListener('click',()=>{if(drawerKey==null)return;
  let val=norm(dEdit.value);if(val==='')val=null;
- if(val!==rows.get(drawerKey).pt){doOp(makeSetOp(drawerKey,val));toast(`Сохранена строка ${rows.get(drawerKey).line}`,{timeout:2000});}
+ if(val!==rows.get(drawerKey).pt){doOp(makeSetOp(drawerKey,val));toast(`Saved line ${rows.get(drawerKey).line}`,{timeout:2000});}
  drawerMeta();});
 $('#dClear').addEventListener('click',()=>{dEdit.value='';syncHl(dEdit,dHl);drawerPreview();});
 $('#dCopyEn').addEventListener('click',()=>{const r=rows.get(drawerKey);if(!r)return;
- copyText(r.en).then(()=>toast('Английский текст скопирован',{timeout:2000}));});
+ copyText(r.en).then(()=>toast('English text copied',{timeout:2000}));});
 $('#dExpand').addEventListener('click',()=>{if(drawerKey==null)return;commitDrawerIfDirty();openPreview(drawerKey,'pt');});
 $('#pvClose').addEventListener('click',closePreview);
 $('#pvModal').addEventListener('click',e=>{if(e.target===e.currentTarget)closePreview();});
@@ -872,9 +872,9 @@ $('#pvTabs').addEventListener('click',e=>{const t=e.target.closest('[data-col]')
 $('#cfYes').addEventListener('click',()=>{layerClose('#cfModal');const cb=cfCb;cfCb=null;if(cb)cb();});
 $('#cfNo').addEventListener('click',()=>{cfCb=null;layerClose('#cfModal');});
 $('#cfModal').addEventListener('click',e=>{if(e.target===e.currentTarget){cfCb=null;layerClose('#cfModal');}});
-$('#btnResetAll').addEventListener('click',()=>confirmBox('Сбросить перевод?','Все строки pt_BR станут пустыми. Действие можно отменить.',resetAll));
+$('#btnResetAll').addEventListener('click',()=>confirmBox('Reset translation?','All pt_BR lines will be emptied. This can be undone.',resetAll));
 
-/* ---------- клавиатура ---------- */
+/* ---------- keyboard ---------- */
 document.addEventListener('keydown',e=>{
  const editable=e.target.matches('input,textarea');
  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){e.preventDefault();exportFull();return;}
@@ -889,9 +889,9 @@ document.addEventListener('keydown',e=>{
   return;}
  if(editable||layers.length||!loaded)return;
  if(e.key==='/'){e.preventDefault();$('#q').focus();}
- else if(e.key.toLowerCase()==='k'||e.key.toLowerCase()==='л')setKeys(!state.keysOn);});
+ else if(e.key.toLowerCase()==='k')setKeys(!state.keysOn);});
 
-/* ---------- защита от случайного выхода ---------- */
+/* ---------- accidental-exit guard ---------- */
 let exitArmed=false,exitTimer=null;
 history.pushState({leGuard:1},'');
 window.addEventListener('popstate',()=>{
@@ -900,28 +900,31 @@ window.addEventListener('popstate',()=>{
  exitArmed=true;$('#exitWarn').classList.add('show');
  exitTimer=setTimeout(()=>{exitArmed=false;$('#exitWarn').classList.remove('show');},3500);});
 
-/* ---------- загрузка ---------- */
+/* ---------- loading (always fresh, never cached) ---------- */
 function loadErr(msg){const e=$('#loadErr');e.textContent=msg;e.style.display=msg?'block':'none';}
 $('#loadBtn').addEventListener('click',async()=>{
  loadErr('');
  const fe=$('#fileEn').files[0];
  const enText=fe?await fe.text():lastEnText;
- if(enText==null){loadErr('Выберите en_us.lang.');return;}
+ if(enText==null){loadErr('Select en_us.lang.');return;}
  if(loaded&&[...rows.values()].some(r=>r.pt!=null)){
-  if(!confirm('Загрузка файла заменит текущий перевод. Продолжить?'))return;}
+  if(!confirm('Loading the file will replace the current translation. Continue?'))return;}
  build(enText);});
+async function fetchSource(){
+ const res=await fetch('en_us.lang?t='+Date.now(),{cache:'no-store',headers:{'Cache-Control':'no-cache, no-store, must-revalidate','Pragma':'no-cache'}});
+ if(!res.ok)throw 0;return res.text();}
 (async function tryFetch(){
- try{const res=await fetch('en_us.lang');if(!res.ok)throw 0;build(await res.text());}
- catch(e){$('#loadMsg').textContent='Файл en_us.lang не найден рядом с index.html (или страница открыта как file://). Выберите его вручную:';}
+ try{build(await fetchSource());}
+ catch(e){$('#loadMsg').textContent='en_us.lang was not found next to index.html (or the page is opened as file://). Select it manually:';}
 })();
 
-/* ---------- предупреждение при обновлении страницы ---------- */
+/* ---------- reload warning ---------- */
 window.addEventListener('beforeunload',e=>{
  persistNow();
  if(resetting||!loaded)return;
  const hasWork=drawerDirty()||[...rows.values()].some(r=>r.pt!=null);
  if(!hasWork)return;
- const msg='С некоторым шансом изменение могут не сохраниться, вы точно хотите обновить страницу?';
+ const msg='Changes may not be saved. Are you sure you want to reload the page?';
  e.preventDefault();e.returnValue=msg;return msg;
 });
 })();
