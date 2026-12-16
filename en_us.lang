@@ -1,15 +1,15 @@
 pack.description=v2.2_1.14 §7|§r By Milka901\n§7This texture pack adds a guide to the pause menu. Use it to explore all the Easter eggs in §eActions&Stuff§7.
-pack.subpacks_name1=Old menu button	## /*\  
-pack.subpacks_name2=New menu button [Default]	## test  /*\  t
+pack.subpacks_name1=Old menu button
+pack.subpacks_name2=New menu button [Default]
 pack.subpacks_desc1=Old menu button.§7 Replaces the How to Play button with the guide. May take longer to load, cause crashes, and conflict with other packs (such as Deesse UI).
 pack.subpacks_desc2=New menu button.§7 Adds a button in the top-left corner. Tab textures load gradually for better performance.
 eer:lastupd_header=§7Latest Actions&Stuff update:
 
 
-eer:info=Useful resources    ##
+eer:info=Useful resources
 eer:screen.selector.info=Information
     eer:pack.name=Easter Eggs Rename §eA&S§r
-    eer:pack.create=10.01.2026-
+    eer:pack.create=10.01.2026
     eer:pack.update=**.12.2026
     eer:pack.version=v2.2_1.14
     eer:hover.create=Creation date §7[DD/MM/YYYY]
@@ -85,7 +85,7 @@ eer:mini.header.how_hide_tab=§7You can hide an unwanted tab or even an entire c
     eer:how.hide_tab.text2=§l2.§r In this file, you can hide (§o§7true§r) or show (§o§7false§r) a tab or category.
 
 §b ==========================================================
-• ＃
+
 eer:nametags=Nametags	# Translate as "Nametags" (for English localization only)
 eer:screen.selector.nametags_standard=Standard nametags	# Translate as "Standard nametags" (for English localization only)
 eer:nametags.standard_header=Standard nametags §e(Actions&Stuff)
